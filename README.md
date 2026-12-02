@@ -1,0 +1,435 @@
+<img src=".github/assets/banner.png" alt="VELTRIX FIBRA: landing page de provedor de internet por fibra óptica, exibida em um navegador desktop e em um celular" width="100%" />
+
+# VELTRIX FIBRA
+
+**Landing page premium para um provedor de internet por fibra óptica fictício.** O projeto combina direção de arte original, motion design, acessibilidade auditada e testes automatizados em desktop e mobile.
+
+[![CI](https://github.com/kkaua05/veltrix-fibra/actions/workflows/ci.yml/badge.svg)](https://github.com/kkaua05/veltrix-fibra/actions/workflows/ci.yml)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Motion](https://img.shields.io/badge/Motion-14-FFF312?logo=framer&logoColor=black)](https://motion.dev/)
+[![Playwright](https://img.shields.io/badge/testes-52%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
+[![Acessibilidade](https://img.shields.io/badge/axe%20WCAG%202.1%20AA-0%20viola%C3%A7%C3%B5es%20graves-7B2FF7)](#acessibilidade)
+[![License](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](./LICENSE)
+
+> [!NOTE]
+> **VELTRIX FIBRA é uma marca fictícia, criada para portfólio.** Planos, preços, depoimentos e contatos são demonstrativos. A consulta de cobertura é simulada no navegador: nenhum dado é enviado ou armazenado, e nenhuma contratação ou pagamento acontece.
+
+<details>
+<summary><strong>English summary</strong></summary>
+
+<br />
+
+A premium landing page for a fictional fiber-optic internet provider, built with **React 19, TypeScript, Vite 8, Tailwind CSS 4 and Motion**. Highlights:
+
+- An original SVG art direction in which one fiber splits into many uses, turning the brand slogan into the hero visual.
+- An honest, fully client-side coverage check with CEP (Brazilian ZIP code) validation, loading and result states.
+- An accessible plan-selection dialog and a keyboard-navigable FAQ.
+- **52 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
+- Measured **LCP of 0.3 s on desktop and 2.0 s on a throttled mobile profile, with CLS ≈ 0**.
+
+</details>
+
+---
+
+## Sumário
+
+- [Destaques](#-destaques)
+- [Demonstração visual](#-demonstração-visual)
+- [Conceito e design system](#-conceito-e-design-system)
+- [Funcionalidades](#-funcionalidades)
+- [Stack](#-stack)
+- [Arquitetura](#-arquitetura)
+- [Desafios técnicos e soluções](#-desafios-técnicos-e-soluções)
+- [Qualidade e testes](#-qualidade-e-testes)
+- [Como executar](#-como-executar)
+- [Estrutura de pastas](#-estrutura-de-pastas)
+- [Próximos passos](#-próximos-passos)
+- [Autor](#-autor)
+
+---
+
+## ✨ Destaques
+
+| | |
+| --- | --- |
+| 🎨 **Direção de arte original** | O hero é uma composição em SVG desenhada do zero, sem banco de imagens: um fio de luz entra no roteador e se divide em possibilidades. |
+| ⚡ **Performance medida** | LCP de **0,3 s** no desktop e **2,0 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
+| ♿ **Acessibilidade auditada** | Zero violações graves no axe-core (WCAG 2.1 AA). Inclui focus trap, skip link, navegação por teclado e `prefers-reduced-motion`. |
+| 🧪 **52 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
+| 🧱 **Arquitetura limpa** | Conteúdo separado da apresentação, design tokens centralizados, hooks reutilizáveis e componentes pequenos com tipagem estrita. |
+| 🤝 **Honestidade de produto** | Toda simulação é rotulada como tal. Nenhum dado pessoal é enviado ou armazenado, e os contatos usam o domínio reservado `.example`. |
+
+---
+
+## 🖼 Demonstração visual
+
+### Animação de entrada do hero
+
+<p align="center">
+  <img src=".github/assets/hero.gif" alt="Animação do hero: o fio de fibra se desenha até o roteador e se divide em fios que levam a streaming, jogos, home office, videochamadas e casa conectada" width="100%" />
+</p>
+<p align="center"><sub>Sequência única e orquestrada: o fio se desenha, o roteador surge, os fios se abrem e os pulsos de luz começam a percorrer o caminho.</sub></p>
+
+### Planos
+
+<img src=".github/assets/section-plans.png" alt="Seção de planos com três cards: Start 300 Mega, Pro 600 Mega em destaque e Ultra 900 Mega" width="100%" />
+<p align="center"><sub>Trio de cards com hierarquia clara. A barra de velocidade compara cada plano com o mais rápido.</sub></p>
+
+### Benefícios
+
+<img src=".github/assets/section-benefits.png" alt="Seção de benefícios em layout bento com quatro cards e artes decorativas" width="100%" />
+<p align="center"><sub>Layout bento, diferente do trio de planos para evitar monotonia. Cada card tem uma arte que reage ao hover.</sub></p>
+
+### Tecnologia
+
+<img src=".github/assets/section-technology.png" alt="Ilustração de um cabo de fibra óptica com as camadas expostas: capa, revestimento, casca de vidro e núcleo iluminado" width="100%" />
+<p align="center"><sub>Um cabo de fibra "descascado" mostra as camadas reais, da capa protetora até o núcleo por onde a luz viaja.</sub></p>
+
+### Consulta de cobertura
+
+<img src=".github/assets/section-coverage.png" alt="Formulário de cobertura exibindo o resultado positivo simulado para o plano Pro escolhido" width="100%" />
+<p align="center"><sub>O plano escolhido acompanha o visitante até a consulta. O resultado é sempre identificado como simulado.</sub></p>
+
+### Estados interativos
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/state-plan-modal.png" alt="Modal de resumo do plano Pro com aviso de projeto demonstrativo" /></td>
+    <td width="50%"><img src=".github/assets/state-coverage-validation.png" alt="Formulário de cobertura com mensagens de erro nos campos CEP e número" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><strong>Resumo do plano.</strong> Dialog acessível com focus trap, fechamento com Esc e restauração de foco.</sub></td>
+    <td align="center"><sub><strong>Validação.</strong> Mensagens claras, associadas aos campos e anunciadas por leitores de tela.</sub></td>
+  </tr>
+</table>
+
+### Depoimentos e FAQ
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/section-testimonials.png" alt="Seção de depoimentos fictícios com um destaque e dois cards secundários" /></td>
+    <td width="50%"><img src=".github/assets/section-faq.png" alt="Seção de perguntas frequentes com accordion" /></td>
+  </tr>
+</table>
+
+### Experiência mobile
+
+<img src=".github/assets/mobile.png" alt="Quatro telas mobile: hero, menu aberto, planos e resultado da consulta de cobertura" width="100%" />
+<p align="center"><sub>A versão mobile não é a desktop encolhida: tem menu em tela cheia, CTAs em largura total, cards empilhados e ilustrações recortadas para manter a legibilidade.</sub></p>
+
+---
+
+## 🎨 Conceito e design system
+
+O slogan *"Uma conexão. Infinitas possibilidades."* virou o motivo visual da página: **uma única fibra que se divide**. Ele aparece no hero, na seção de tecnologia, no CTA final (fios convergindo) e nos detalhes dos cards.
+
+<img src=".github/assets/design-system.png" alt="Paleta de cores da marca e tipografia Sora e Manrope" width="100%" />
+
+| Decisão | Motivo |
+| --- | --- |
+| **Azul dominante, limão só onde importa** | O verde-limão marca CTAs, luz e destaques. Ele nunca é usado como texto sobre fundo claro, onde o contraste seria de apenas 1,2:1. |
+| **Sora + Manrope** | Sora (geométrica e larga, com tracking negativo) dá personalidade aos títulos. Manrope garante leitura confortável no texto. Ambas são *self-hosted*, sem requisição a terceiros. |
+| **Raio por hierarquia** | Controles em pílula, cards com 24px e painéis com 32px. Assim a forma comunica o nível do elemento. |
+| **Ritmo claro/escuro** | As seções alternam azul profundo, preto e tons claros, e cada grupo de cards tem uma composição própria. |
+| **Motion com propósito** | Há uma única sequência orquestrada no hero. Nas demais seções, revelações discretas e microinterações que respondem à ação do usuário. |
+
+Os tokens (cores, raios, sombras, curvas de easing e keyframes) ficam centralizados no `@theme` do Tailwind 4, em [`src/styles/index.css`](src/styles/index.css).
+
+---
+
+## 🚀 Funcionalidades
+
+- **Navegação:** o header nasce transparente sobre o hero e ganha fundo com blur ao rolar. Ele indica a seção ativa e oferece um menu mobile com focus trap, `Esc` e bloqueio de scroll.
+- **Seleção de plano:** escolher um plano abre um resumo em dialog acessível. A escolha fica em memória e é levada à consulta de cobertura, onde pode ser trocada.
+- **Consulta de cobertura simulada:**
+  - máscara `00000-000` e validação de CEP, com rejeição de sequências como `00000-000`;
+  - número obrigatório ou a opção "Endereço sem número";
+  - estado de carregamento, resultado positivo ou de indisponibilidade e nova consulta;
+  - resultado determinístico pelo CEP, com a consulta cancelada via `AbortController` se o componente desmontar.
+- **FAQ em accordion:** um item aberto por vez, setas, `Home` e `End` no teclado, e conteúdo que permanece no DOM (bom para SEO) sem entrar na ordem de foco quando fechado.
+- **Voltar ao topo:** um anel mostra o progresso de leitura, atualizado direto no DOM, sem re-render.
+- **Redes sociais demonstrativas:** exibem um aviso honesto em vez de levar a perfis inexistentes.
+- **SEO:** HTML semântico, hierarquia de headings, meta description, Open Graph e Twitter Card com imagem 1200×630, além de favicon SVG e apple-touch-icon.
+
+---
+
+## 🧰 Stack
+
+| Camada | Tecnologia | Por quê |
+| --- | --- | --- |
+| UI | **React 19** | Componentes, contexto e o padrão `<Context value>` do React 19 |
+| Linguagem | **TypeScript 7** | Tipagem estrita, sem `any` (regra garantida pelo lint) |
+| Build | **Vite 8** (Rolldown) | Build rápido e code splitting do chunk de animação |
+| Estilo | **Tailwind CSS 4** | Design tokens via `@theme`, sem arquivo de configuração JS |
+| Animação | **Motion 14** | `LazyMotion` com features carregadas sob demanda e `MotionConfig reducedMotion="user"` |
+| Ícones | **Lucide React** | Ícones consistentes e *tree-shakeable* |
+| Lint | **oxlint** | Regras de React, hooks, TypeScript e `jsx-a11y` |
+| Testes | **Playwright + axe-core** | E2E em desktop e mobile, auditoria WCAG e testes unitários no mesmo runner |
+| CI | **GitHub Actions** | Lint, typecheck, build e a suíte completa a cada push e pull request |
+
+---
+
+## 🏗 Arquitetura
+
+### Composição da aplicação
+
+```mermaid
+flowchart TD
+    main["main.tsx"] --> App
+    App --> MC["MotionConfig<br/>reducedMotion = user"]
+    MC --> LM["LazyMotion<br/>features sob demanda"]
+    LM --> TP["ToastProvider"]
+    TP --> PSP["PlanSelectionProvider"]
+    PSP --> Header
+    PSP --> Main["main#conteudo"]
+    PSP --> Footer
+    PSP --> PlanModal
+    PSP --> BackToTop
+    Main --> Hero & Highlights & Plans & Benefits & Technology & Coverage & Testimonials & FAQ & FinalCTA
+    Data[("src/data<br/>conteúdo tipado")] -.-> Plans & Benefits & Technology & Testimonials & FAQ
+```
+
+- **Conteúdo separado da apresentação:** planos, FAQ, depoimentos, benefícios e camadas do cabo ficam em `src/data`, tipados em `src/types`. Mudar um texto ou preço não exige tocar em componentes.
+- **Estado mínimo e local:** apenas a seleção de plano é global (contexto). O formulário de cobertura mantém seu próprio estado, e a simulação vive em um hook (`useCoverageCheck`).
+- **Hooks reutilizáveis:** `useScrolled` e `useActiveSection` só re-renderizam quando o valor muda, com scroll em `requestAnimationFrame`. Completam o conjunto `useFocusTrap`, `useLockBodyScroll` e `useCoverageCheck`.
+
+### Fluxo: do plano à consulta de cobertura
+
+```mermaid
+sequenceDiagram
+    actor V as Visitante
+    participant Card as PlanCard
+    participant Ctx as PlanSelectionContext
+    participant Modal as PlanModal
+    participant Form as CoverageForm
+    participant Sim as simulateCoverageCheck
+
+    V->>Card: clica em "Escolher Pro"
+    Card->>Ctx: choosePlan("pro")
+    Ctx-->>Modal: abre o resumo (dialog com focus trap)
+    V->>Modal: "Verificar cobertura"
+    Modal->>Ctx: goToCoverage()
+    Ctx-->>Form: rola até #cobertura e foca o campo CEP
+    V->>Form: informa CEP e número
+    Form->>Form: valida máscara, 8 dígitos e número
+    Form->>Sim: consulta simulada (cancelável via AbortController)
+    Sim-->>Form: resultado determinístico pelo CEP
+    Form-->>V: resultado rotulado como simulado, com foco no título
+```
+
+---
+
+## 🧠 Desafios técnicos e soluções
+
+Problemas reais encontrados pelos testes e pela auditoria visual, e como foram resolvidos.
+
+<details>
+<summary><strong>1. O menu mobile abria com altura zero</strong></summary>
+
+<br />
+
+- **Problema:** em telas pequenas, o menu abria invisível. O teste E2E falhou com `hidden`.
+- **Causa:** o `backdrop-filter` aplicado ao `<header>` cria um *containing block* para descendentes `position: fixed`. O painel do menu (`top: 72px; bottom: 0`) passou a ser calculado em relação ao header de 72px de altura, e não à viewport.
+- **Solução:** o blur saiu do `<header>` e foi para uma camada de fundo própria (`absolute inset-0 -z-10`). Assim o menu volta a se posicionar pela viewport.
+
+</details>
+
+<details>
+<summary><strong>2. O LCP no mobile estava em 3,7 s</strong></summary>
+
+<br />
+
+- **Problema:** o título do hero, que é o elemento LCP, só era contabilizado no fim da animação de entrada.
+- **Causa:** o título começava com `opacity: 0`, e o navegador só registra o LCP quando o elemento fica visível, o que acontecia apenas ao fim da animação.
+- **Solução:** o título passou a animar somente `transform` e é visível desde a primeira pintura. A orquestração continua nos demais elementos.
+- **Resultado:** LCP de **3,7 s → 2,0 s** no mobile com throttling e de **1,5 s → 0,3 s** no desktop.
+
+</details>
+
+<details>
+<summary><strong>3. Bundle de JavaScript de 130 kB (gzip)</strong></summary>
+
+<br />
+
+- **Solução:** as features do Motion passaram a ser carregadas de forma assíncrona (`LazyMotion features={() => import(...)}`). O anel de progresso do "voltar ao topo" trocou `useScroll` por um listener leve que escreve direto no DOM.
+- **Resultado:** o JS principal caiu para **111 kB gzip**, e os 19 kB de animação viraram um chunk separado, carregado em paralelo.
+
+</details>
+
+<details>
+<summary><strong>4. Overflow horizontal de 24px a 320px</strong></summary>
+
+<br />
+
+- **Causa:** uma coluna de grid sem tamanho definido (`auto`) cresce até a largura mínima do conteúdo, e o botão "Consultar disponibilidade" usava `white-space: nowrap`.
+- **Solução:** colunas com `minmax(0, 1fr)` e botões com `min-height`, que podem quebrar linha quando ocupam a largura total. Agora um teste verifica a ausência de scroll horizontal em 9 larguras, de 320px a 1920px.
+
+</details>
+
+<details>
+<summary><strong>5. Nome acessível diferente do texto visível (WCAG 2.5.3)</strong></summary>
+
+<br />
+
+- **Problema:** o axe acusou `label-content-name-mismatch` nos botões de plano (`aria-label="Escolher plano Start"` com o texto visível "Escolher Start") e no logo (os spans "VELTRIX" e "FIBRA" eram lidos como "VELTRIXFIBRA").
+- **Solução:** o texto visível agora é sempre parte do nome acessível. O contexto extra vem de um `<span class="sr-only">`, e o logo ganhou um espaço real entre as palavras.
+
+</details>
+
+<details>
+<summary><strong>6. Classes conflitantes sem tailwind-merge</strong></summary>
+
+<br />
+
+- **Problema:** um `hidden lg:inline-flex` passado via `className` não escondia o botão, porque o `inline-flex` da base do componente tinha a mesma especificidade e vencia o `hidden`.
+- **Solução:** a visibilidade responsiva passou a ser controlada por um wrapper. Isso evitou adicionar uma dependência só para resolver precedência de classes.
+
+</details>
+
+---
+
+## ✅ Qualidade e testes
+
+| Verificação | Ferramenta | Resultado |
+| --- | --- | --- |
+| Tipagem | `tsc -b` | ✅ sem erros |
+| Lint (React, hooks, TS, a11y) | oxlint | ✅ 0 avisos |
+| Testes por rodada | Playwright | ✅ **52 passando** (8 unitários, 27 desktop, 17 mobile) |
+| Acessibilidade | axe-core (WCAG 2.1 A/AA) | ✅ 0 violações graves ou críticas |
+| Responsividade | Playwright | ✅ sem scroll horizontal em 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920px |
+| Console | Playwright | ✅ sem erros |
+
+**O que os testes E2E cobrem:**
+- **Navegação:** menu desktop com seção ativa, menu mobile (abrir, `Esc`, navegar, foco), header sólido ao rolar e voltar ao topo com foco restaurado.
+- **Planos:** seleção, resumo em dialog, focus trap, `Esc` com restauração de foco e passagem do plano para a consulta.
+- **Cobertura:** campos obrigatórios, formato do CEP, máscara, carregamento, resultado positivo, indisponibilidade, "sem número" e nova consulta.
+- **FAQ:** um item aberto por vez, setas, `Home`, `End` e `Enter`.
+- **Integridade:** links internos apontando para âncoras existentes, imagens, favicon, Open Graph, `prefers-reduced-motion` e skip link.
+
+### Acessibilidade
+
+- O link "Pular para o conteúdo" é o primeiro item focável. O foco é visível em todo o site e muda de cor conforme o fundo (limão no escuro, azul no claro).
+- Formulários têm `label` real, `aria-invalid` e erros ligados via `aria-describedby`. O foco vai para o primeiro campo inválido.
+- O modal tem focus trap, `Esc`, restauração de foco e bloqueio de scroll que compensa a largura da barra de rolagem, evitando *layout shift*.
+- `prefers-reduced-motion` remove as animações decorativas (pulsos, anéis e flutuação) e transforma as entradas em fade simples.
+
+### Performance
+
+Medido no build de produção com Playwright (`PerformanceObserver`), no Microsoft Edge:
+
+| Métrica | Desktop | Mobile (4G simulado + CPU 4×) |
+| --- | --- | --- |
+| LCP | **0,3 s** | **2,0 s** |
+| CLS | 0,0003 | 0,0097 |
+| JS principal (gzip) | 111 kB | 111 kB |
+| JS de animação (gzip, sob demanda) | 19 kB | 19 kB |
+
+As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). Todas as ilustrações são SVG inline, sem imagens rasterizadas na página.
+
+---
+
+## 💻 Como executar
+
+### Pré-requisitos
+
+- **Node.js 22.18 ou superior** (recomendado: a LTS 24, definida no [`.nvmrc`](.nvmrc))
+- npm 10 ou superior
+
+### Instalação
+
+```bash
+git clone https://github.com/kkaua05/veltrix-fibra.git
+cd veltrix-fibra
+npm install
+npm run dev          # http://localhost:5173
+```
+
+### Scripts
+
+| Script | Descrição |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento com HMR |
+| `npm run build` | Typecheck e build de produção em `dist/` |
+| `npm run preview` | Serve o build de produção localmente |
+| `npm run typecheck` | Verificação de tipos (TypeScript) |
+| `npm run lint` | oxlint (React, hooks, TypeScript e acessibilidade) |
+| `npm run check` | Lint e typecheck em sequência |
+| `npm run test:unit` | Somente os testes unitários |
+| `npm run test:e2e` | Suíte completa: unitários, desktop e mobile (faz o build e sobe o preview sozinho) |
+| `npm run assets` | Regenera a imagem Open Graph e o apple-touch-icon |
+| `npm run docs:screenshots` | Regenera as imagens deste README a partir do build real |
+
+### Navegador dos testes
+
+Localmente, os testes usam o **Microsoft Edge instalado**, sem download de navegadores. Para usar outro:
+
+```bash
+PW_CHANNEL=chrome npm run test:e2e
+
+# ou o Chromium do próprio Playwright (é o que a CI usa):
+npx playwright install chromium
+PW_CHANNEL=chromium npm run test:e2e
+```
+
+---
+
+## 📁 Estrutura de pastas
+
+```
+veltrix-fibra/
+├── .github/
+│   ├── assets/              # Imagens e GIF deste README (capturados do build real)
+│   └── workflows/ci.yml     # Lint, typecheck, build e testes
+├── e2e/
+│   ├── landing.spec.ts      # E2E, acessibilidade e responsividade
+│   └── validators.unit.spec.ts
+├── public/                  # favicon, og-image, apple-touch-icon
+├── scripts/
+│   ├── capture-screenshots.ts
+│   ├── generate-social-assets.ts
+│   └── shared.ts
+└── src/
+    ├── components/
+    │   ├── layout/          # Header, MobileMenu, Footer, Container, BackToTop
+    │   ├── sections/        # Hero, Highlights, Plans, Benefits, Technology, Coverage, Testimonials, FAQ, FinalCTA
+    │   ├── ui/              # Button, Badge, Modal, Accordion, TextField, SectionHeading, Reveal, Logo…
+    │   ├── hero/            # HeroVisual: composição SVG do hero
+    │   ├── plans/           # PlanCard, PlanModal
+    │   ├── benefits/        # BenefitArt: artes que reagem ao hover
+    │   ├── technology/      # FiberCable: ilustração do cabo
+    │   └── coverage/        # CoverageCard, CoverageForm, CoverageResultView
+    ├── context/             # Seleção de plano e toasts
+    ├── data/                # Conteúdo tipado (planos, FAQ, depoimentos…)
+    ├── hooks/               # useScrolled, useActiveSection, useFocusTrap, useLockBodyScroll, useCoverageCheck
+    ├── styles/index.css     # Design tokens (Tailwind 4 @theme) e base
+    ├── types/               # Tipos compartilhados
+    └── utils/               # Validadores, preços, simulação de cobertura, DOM
+```
+
+---
+
+## 🗺 Próximos passos
+
+- [ ] Deploy com demo ao vivo e URLs absolutas no Open Graph
+- [ ] Testes de regressão visual com `toHaveScreenshot()`
+- [ ] Orçamento de performance automatizado na CI (Lighthouse CI)
+- [ ] Versão em inglês (i18n)
+
+---
+
+## 👤 Autor
+
+**Kauã Ferreira**, desenvolvedor Full Stack (React, Next.js, Node.js e TypeScript).
+
+[![GitHub](https://img.shields.io/badge/GitHub-kkaua05-181717?logo=github&logoColor=white)](https://github.com/kkaua05)
+
+---
+
+## 📄 Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](./LICENSE).
+
+<sub>VELTRIX FIBRA é uma marca fictícia. Nenhuma informação deste projeto corresponde a uma empresa, oferta ou pessoa real.</sub>
