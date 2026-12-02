@@ -34,6 +34,8 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "check": "npm run lint && npm run typecheck",
+    "test:unit": "playwright test --project=unit",
+    "test:e2e": "playwright test",
     "assets": "node scripts/generate-social-assets.ts"
   },
   "dependencies": {
