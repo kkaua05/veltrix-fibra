@@ -1,0 +1,60 @@
+{
+  "name": "veltrix-fibra",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing page premium para a VELTRIX FIBRA, provedor de internet fictício criado para portfólio.",
+  "keywords": [
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "motion",
+    "landing-page",
+    "accessibility",
+    "playwright"
+  ],
+  "author": "Kauã Ferreira (https://github.com/kkaua05)",
+  "license": "MIT",
+  "homepage": "https://github.com/kkaua05/veltrix-fibra#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kkaua05/veltrix-fibra.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kkaua05/veltrix-fibra/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "check": "npm run lint && npm run typecheck",
+    "assets": "node scripts/generate-social-assets.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/sora": "^5.3.0",
+    "lucide-react": "^1.85.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.96.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

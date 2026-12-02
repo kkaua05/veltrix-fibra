@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   VELTRIX FIBRA — Design tokens
+   ========================================================================== */
+
+@theme {
+  /* Typography */
+  --font-display: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand palette (briefing) */
+  --color-brand: #0131cd;
+  --color-brand-600: #082b9e;
+  --color-brand-900: #061a57;
+  --color-lime: #b9fc01;
+  --color-ink: #080b13;
+  --color-mist: #a5aec2;
+  --color-surface: #121827;
+
+  /* Derived tones */
+  --color-brand-400: #3d63ff;
+  --color-brand-950: #04103a;
+  --color-lime-300: #cfff4a;
+  --color-surface-2: #1a2236;
+  --color-cloud: #f3f6fc;
+  --color-line: #dfe5f2;
+  --color-slate: #4a5571;
+  --color-danger: #ff9b9b;
+
+  /* Breakpoints */
+  --breakpoint-xs: 30rem;
+
+  /* Radius by hierarchy: control < card < panel */
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(6 26 87 / 0.06), 0 12px 32px -12px rgb(6 26 87 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(6 26 87 / 0.06), 0 28px 56px -20px rgb(6 26 87 / 0.32);
+  --shadow-glow: 0 0 0 1px rgb(185 252 1 / 0.25), 0 10px 32px -8px rgb(185 252 1 / 0.45);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fiber: fiber-flow 3.2s var(--ease-in-out-soft) infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-ring: ring-out 6s var(--ease-out-expo) infinite;
+  --animate-led: led 2.4s ease-in-out infinite;
+  --animate-streak: streak 1.6s linear infinite;
+  --animate-scan: scan 7s var(--ease-in-out-soft) infinite;
+
+  @keyframes fiber-flow {
+    from {
+      stroke-dashoffset: 12;
+    }
+    to {
+      stroke-dashoffset: -112;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+
+  @keyframes ring-out {
+    0% {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+  }
+
+  @keyframes led {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes scan {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(400%);
+    }
+  }
+
+  @keyframes streak {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(260%);
+    }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  :root {
+    --ring: var(--color-brand);
+    --header-height: 4.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-ink);
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  /* Dark surfaces switch the focus ring to lime for contrast */
+  .theme-dark {
+    --ring: var(--color-lime);
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Fine technical grid used on dark sections */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hides decorative motion entirely when the user prefers reduced motion */
+@utility motion-only {
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
