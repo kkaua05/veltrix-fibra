@@ -1,5 +1,6 @@
 import { m } from 'motion/react'
 import type { ReactNode } from 'react'
+import { revealViewport } from '../../utils/viewport'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -23,7 +24,7 @@ export function Reveal({ children, className, delay = 0, y = 28, as = 'div' }: R
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15, margin: '0px 0px -8% 0px' }}
+      viewport={revealViewport(0.15)}
       transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay }}
     >
       {children}

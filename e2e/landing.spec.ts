@@ -152,6 +152,15 @@ test.describe('Acessibilidade', () => {
     expect(await countHiddenRevealContent(page)).toBe(0)
   })
 
+  test('saltar direto ao fim da página não deixa conteúdo escondido para trás', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    // One instant jump (like the End key, a fast fling or reloading mid-page): the
+    // sections skipped over never cross the viewport, yet must still be revealed.
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+    await expect.poll(() => countHiddenRevealContent(page), { timeout: 5000 }).toBe(0)
+  })
+
   test('nenhum recorte decorativo vira container de rolagem', async ({ page }) => {
     test.slow()
     await page.goto('/')

@@ -4,6 +4,7 @@ import { MAX_SPEED_MBPS } from '../../data/plans'
 import type { Plan } from '../../types'
 import { cn } from '../../utils/dom'
 import { formatPrice, splitPrice } from '../../utils/format'
+import { revealViewport } from '../../utils/viewport'
 import { Badge } from '../ui/Badge'
 import { ChoosePlanButton } from './ChoosePlanButton'
 
@@ -82,7 +83,7 @@ export function PlanCard({ plan, selected, onChoose }: PlanCardProps) {
         className={cn('relative mt-5 h-1.5 overflow-clip-safe rounded-full', featured ? 'bg-white/15' : 'bg-cloud')}
         initial="empty"
         whileInView="filled"
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={revealViewport(0.5)}
       >
         <m.div
           className={cn('h-full origin-left rounded-full', featured ? 'bg-lime' : 'bg-brand')}

@@ -2,6 +2,7 @@ import { AnimatePresence, m, type Variants } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { STREAMING_APPS } from '../../data/streaming'
 import { cn } from '../../utils/dom'
+import { revealViewport } from '../../utils/viewport'
 
 /**
  * One fiber reaches the VELTRIX hub and branches into a spoke per app, the
@@ -72,7 +73,7 @@ export function AppOrbit({ speedMbps }: AppOrbitProps) {
       style={style}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.35 }}
+      viewport={revealViewport(0.35)}
     >
       <svg
         aria-hidden="true"

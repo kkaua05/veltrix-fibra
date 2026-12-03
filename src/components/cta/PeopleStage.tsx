@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { LIFESTYLE_SCENES } from '../../data/lifestyle'
 import type { LifestyleScene } from '../../types'
 import { cn } from '../../utils/dom'
+import { revealViewport } from '../../utils/viewport'
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
@@ -82,7 +83,7 @@ function Cutout({ scene, className, imageClassName, glowClassName, delay, childr
       className={className}
       initial={{ opacity: 0, y: 56 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={revealViewport(0.25)}
       transition={{ duration: 1, ease: EASE_OUT_EXPO, delay }}
     >
       <div
