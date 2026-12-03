@@ -40,7 +40,7 @@ export function PlanCard({ plan, selected, onChoose }: PlanCardProps) {
 
       {/* Decorative fiber glint on the featured card */}
       {featured && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.75rem]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-clip-safe rounded-[1.75rem]">
           <div className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(circle,rgb(61_99_255/0.9),transparent_65%)]" />
           <svg viewBox="0 0 300 200" className="absolute top-0 right-0 w-3/4 opacity-50" fill="none">
             <path d="M300 30 C 220 30, 200 90, 120 90" stroke="#FFFFFF" strokeOpacity="0.25" />
@@ -79,7 +79,7 @@ export function PlanCard({ plan, selected, onChoose }: PlanCardProps) {
       {/* Relative speed, compared with the fastest plan */}
       <m.div
         aria-hidden="true"
-        className={cn('relative mt-5 h-1.5 overflow-hidden rounded-full', featured ? 'bg-white/15' : 'bg-cloud')}
+        className={cn('relative mt-5 h-1.5 overflow-clip-safe rounded-full', featured ? 'bg-white/15' : 'bg-cloud')}
         initial="empty"
         whileInView="filled"
         viewport={{ once: true, amount: 0.5 }}

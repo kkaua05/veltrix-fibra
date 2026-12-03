@@ -8,7 +8,7 @@ export function Technology() {
     <section
       id="tecnologia"
       aria-labelledby="technology-title"
-      className="theme-dark relative isolate overflow-hidden bg-brand-900 py-24 text-white md:py-32"
+      className="theme-dark relative isolate overflow-clip-safe bg-brand-900 py-24 text-white md:py-32"
     >
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" />

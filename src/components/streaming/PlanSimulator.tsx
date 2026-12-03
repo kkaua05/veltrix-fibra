@@ -74,7 +74,7 @@ export function PlanSimulator({ plan, isChosen, onSimulate, onChoose }: PlanSimu
         {metrics.map((metric) => (
           <div key={metric.label} className="flex items-center justify-between gap-6 py-4">
             <dt className="text-[0.9375rem] text-mist">{metric.label}</dt>
-            <dd className="relative h-8 shrink-0 overflow-hidden text-right">
+            <dd className="relative h-8 shrink-0 overflow-clip-safe text-right">
               {/* Invisible copy sizes the column; the animated value slides on top of it. */}
               <span aria-hidden="true" className="invisible font-display text-2xl leading-8 font-semibold tracking-tight whitespace-nowrap">
                 {metric.value}

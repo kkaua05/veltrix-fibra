@@ -73,7 +73,7 @@ export function FinalCTA() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="theme-dark relative isolate overflow-hidden bg-brand pt-24 text-white md:pt-32 xl:pt-0"
+      className="theme-dark relative isolate overflow-clip-safe bg-brand pt-24 text-white md:pt-32 xl:pt-0"
     >
       <ConvergingFibers />
       <Container className="relative xl:flex xl:min-h-[42rem] xl:items-center">

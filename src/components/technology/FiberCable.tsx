@@ -11,7 +11,7 @@ const MARKER_Y = 24
  */
 export function FiberCable() {
   return (
-    <div className="relative -mx-4 overflow-hidden xs:-mx-6 md:mx-0 md:overflow-visible">
+    <div className="relative -mx-4 max-md:overflow-clip-safe xs:-mx-6 md:mx-0">
       <div className="relative -ml-[30.4%] aspect-[1200/280] w-[130.4%] md:ml-0 md:w-full" aria-hidden="true">
         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="absolute inset-0 h-full w-full overflow-visible" fill="none">
           <defs>

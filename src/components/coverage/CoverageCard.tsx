@@ -22,7 +22,7 @@ export function CoverageCard() {
   }
 
   return (
-    <div className="theme-dark relative isolate overflow-hidden rounded-panel bg-brand-900 p-5 text-white shadow-[0_40px_80px_-32px_rgb(6_26_87/0.6)] xs:p-8 sm:p-10">
+    <div className="theme-dark relative isolate overflow-clip-safe rounded-panel bg-brand-900 p-5 text-white shadow-[0_40px_80px_-32px_rgb(6_26_87/0.6)] xs:p-8 sm:p-10">
       {/* Decorative fiber lines */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-32 -right-32 size-80 rounded-full bg-[radial-gradient(circle,rgb(1_49_205/0.9),transparent_65%)]" />

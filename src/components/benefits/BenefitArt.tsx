@@ -30,7 +30,7 @@ function SpeedArt() {
   return (
     <div className="flex flex-col items-end gap-4">
       {STREAKS.map((streak, index) => (
-        <div key={index} className={cn('relative h-px overflow-hidden bg-white/[0.08]', streak.width)}>
+        <div key={index} className={cn('relative h-px overflow-clip-safe bg-white/[0.08]', streak.width)}>
           <span
             className="animate-streak absolute -inset-y-px left-0 w-2/5 bg-linear-to-r from-transparent via-lime to-transparent [animation-play-state:paused] group-hover:[animation-play-state:running] motion-reduce:animate-none"
             style={{ animationDelay: streak.delay }}

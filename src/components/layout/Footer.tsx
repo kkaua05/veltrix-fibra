@@ -23,7 +23,7 @@ export function Footer() {
   const { notify } = useToast()
 
   return (
-    <footer className="theme-dark relative overflow-hidden bg-ink text-white">
+    <footer className="theme-dark relative overflow-clip-safe bg-ink text-white">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-400/60 to-transparent"

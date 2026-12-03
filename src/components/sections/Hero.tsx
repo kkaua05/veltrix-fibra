@@ -34,7 +34,7 @@ const settle: Variants = {
 
 export function Hero() {
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="theme-dark relative isolate overflow-hidden bg-brand-900 text-white">
+    <section id="inicio" aria-labelledby="hero-title" className="theme-dark relative isolate overflow-clip-safe bg-brand-900 text-white">
       {/* Backdrop: brand light field + technical grid */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_78%_38%,#0131CD_0%,rgb(1_49_205/0)_70%)]" />

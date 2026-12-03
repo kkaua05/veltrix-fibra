@@ -26,7 +26,7 @@ export function PlanModal() {
     >
       {plan && (
         <>
-          <div className="theme-dark relative overflow-hidden bg-brand px-6 pt-8 pb-7 text-white xs:px-8">
+          <div className="theme-dark relative overflow-clip-safe bg-brand px-6 pt-8 pb-7 text-white xs:px-8">
             <div
               aria-hidden="true"
               className="absolute -top-20 -right-16 size-56 rounded-full bg-[radial-gradient(circle,rgb(61_99_255/0.9),transparent_65%)]"

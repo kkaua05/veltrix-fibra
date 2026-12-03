@@ -140,6 +140,25 @@ test.describe('Acessibilidade', () => {
     expect(await countHiddenRevealContent(page)).toBe(0)
   })
 
+  test('nenhum recorte decorativo vira container de rolagem', async ({ page }) => {
+    test.slow()
+    await page.goto('/')
+    await revealAll(page)
+    // overflow: hidden/auto/scroll + content beyond the box = something scrollIntoView or
+    // focus can scroll, shifting the content. Decorative clipping must use overflow-clip-safe.
+    const scrollTraps = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('body *')]
+        .filter((element) => {
+          if (element.classList.contains('sr-only') || element.closest('svg') || !element.getClientRects().length) return false
+          const style = getComputedStyle(element)
+          const scrolls = [style.overflowX, style.overflowY].some((value) => ['hidden', 'auto', 'scroll'].includes(value))
+          return scrolls && (element.scrollHeight > element.clientHeight + 1 || element.scrollWidth > element.clientWidth + 1)
+        })
+        .map((element) => `${element.tagName.toLowerCase()}.${String(element.className).slice(0, 60)}`),
+    )
+    expect(scrollTraps).toEqual([])
+  })
+
   test('respeita prefers-reduced-motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')

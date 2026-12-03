@@ -37,7 +37,7 @@ export function Benefits() {
     <section
       id="beneficios"
       aria-labelledby="benefits-title"
-      className="theme-dark relative isolate overflow-hidden bg-ink py-24 text-white md:py-32"
+      className="theme-dark relative isolate overflow-clip-safe bg-ink py-24 text-white md:py-32"
     >
       <div
         aria-hidden="true"
@@ -61,7 +61,7 @@ export function Benefits() {
               <Reveal as="li" key={benefit.title} delay={index * 0.08} className={layout.cell}>
                 <article
                   className={cn(
-                    'group relative flex h-full flex-col overflow-hidden rounded-card border border-white/8 bg-surface p-7 transition-[border-color,background-color] duration-500 ease-out-expo hover:border-white/20 hover:bg-surface-2 sm:p-8',
+                    'group relative flex h-full flex-col overflow-clip-safe rounded-card border border-white/8 bg-surface p-7 transition-[border-color,background-color] duration-500 ease-out-expo hover:border-white/20 hover:bg-surface-2 sm:p-8',
                     isTall ? 'min-h-[26rem] lg:min-h-full' : 'min-h-[19rem]',
                   )}
                 >

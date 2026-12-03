@@ -18,7 +18,7 @@ function TestimonialCard({ testimonial, featured }: { testimonial: Testimonial; 
   return (
     <figure
       className={cn(
-        'relative flex h-full flex-col overflow-hidden',
+        'relative flex h-full flex-col overflow-clip-safe',
         featured
           ? 'theme-dark rounded-panel bg-brand p-8 text-white sm:p-12'
           : 'rounded-card border border-line bg-white p-7 shadow-card sm:p-8',

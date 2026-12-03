@@ -202,6 +202,19 @@
   background-size: 64px 64px;
 }
 
+/*
+ * Clips like overflow: hidden but, where supported, without creating a scroll
+ * container. An overflow-hidden box with decorative overflow can still be
+ * scrolled by scrollIntoView, focus or anchor navigation, shifting its content.
+ */
+@utility overflow-clip-safe {
+  overflow: hidden;
+
+  @supports (overflow: clip) {
+    overflow: clip;
+  }
+}
+
 /* Hides decorative motion entirely when the user prefers reduced motion */
 @utility motion-only {
   @media (prefers-reduced-motion: reduce) {

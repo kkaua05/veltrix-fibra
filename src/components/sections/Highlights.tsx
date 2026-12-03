@@ -11,7 +11,7 @@ export function Highlights() {
       </h2>
       <Container>
         <div className="relative">
-          <div aria-hidden="true" className="relative h-px overflow-hidden bg-white/12">
+          <div aria-hidden="true" className="relative h-px overflow-clip-safe bg-white/12">
             <span className="motion-only animate-scan absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-transparent via-lime to-transparent" />
           </div>
           <ul className="grid gap-x-8 gap-y-8 pt-10 xs:grid-cols-2 lg:grid-cols-4 lg:gap-0">

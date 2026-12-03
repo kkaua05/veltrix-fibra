@@ -30,7 +30,7 @@ export function StreamingShowcase() {
     <Reveal className="mt-4 lg:mt-5">
       <article
         aria-labelledby="streaming-title"
-        className="relative isolate overflow-hidden rounded-card border border-white/8 bg-surface"
+        className="relative isolate overflow-clip-safe rounded-card border border-white/8 bg-surface"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute top-1/2 right-0 h-[46rem] w-[46rem] translate-x-1/4 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(1_49_205/0.55),transparent)]" />

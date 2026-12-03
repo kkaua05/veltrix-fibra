@@ -80,7 +80,7 @@ export function Accordion({ items, defaultOpenId = null }: AccordionProps) {
                 isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
               )}
             >
-              <div className="overflow-hidden">
+              <div className="overflow-clip-safe">
                 <div className="max-w-2xl pr-12 pb-7">
                   <p className="leading-relaxed text-slate">{item.answer}</p>
                   {item.link && (
