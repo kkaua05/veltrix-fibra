@@ -10,7 +10,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Motion](https://img.shields.io/badge/Motion-14-FFF312?logo=framer&logoColor=black)](https://motion.dev/)
-[![Playwright](https://img.shields.io/badge/testes-70%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
+[![Playwright](https://img.shields.io/badge/testes-77%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
 [![Acessibilidade](https://img.shields.io/badge/axe%20WCAG%202.1%20AA-0%20viola%C3%A7%C3%B5es%20graves-7B2FF7)](#acessibilidade)
 [![License](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](./LICENSE)
 
@@ -29,7 +29,8 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 - An honest, fully client-side coverage check with CEP (Brazilian ZIP code) validation, loading and result states.
 - An accessible plan-selection dialog and a keyboard-navigable FAQ.
 - A campaign-style closing CTA with two people cut out by an AI segmentation pipeline (mask fusion + foreground color decontamination).
-- **70 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
+- Built for phones, not just shrunk: 44×44px touch targets on touch screens, a hero illustration re-framed for narrow columns, the right keyboard and Enter flow in each field, and looping animations paused off screen.
+- **77 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, touch-target checks, unit tests) running in CI.
 - Measured **LCP ≈ 0.4 s on desktop and ≈ 2.1 s on a throttled mobile profile, with CLS ≈ 0**.
 
 </details>
@@ -60,9 +61,10 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 | 🎨 **Direção de arte original** | No hero, um fio de luz chega a um roteador real (foto recortada com IA, com os LEDs acesos na cor da marca) e se divide em fibras SVG que levam a cada possibilidade. |
 | ⚡ **Performance medida** | LCP **≈ 0,4 s** no desktop e **≈ 2,1 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
 | ♿ **Acessibilidade auditada** | Zero violações graves no axe-core (WCAG 2.1 AA). Inclui focus trap, skip link, navegação por teclado e `prefers-reduced-motion`. |
+| 📱 **Feito para o celular** | Alvos de toque de 44×44px em telas de toque, selos e legendas pequenos ampliados, ilustração do hero reenquadrada para a coluna estreita e `Enter` que avança do CEP ao número. Verificado de 320px à paisagem. |
 | 📺 **Simulador interativo** | Os apps de streaming orbitam um hub de fibra. Ao escolher um plano, os pulsos de luz aceleram e as estimativas de uso se atualizam. |
 | 📸 **Fotos recortadas com IA** | No CTA final, duas pessoas sem fundo ladeiam a mensagem. Os recortes vêm de um pipeline que combina modelos de segmentação e remove o vazamento de cor nos cabelos. |
-| 🧪 **70 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
+| 🧪 **77 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal, alvos de toque e testes unitários, todos rodando na CI. |
 | 🧱 **Arquitetura limpa** | Conteúdo separado da apresentação, design tokens centralizados, hooks reutilizáveis e componentes pequenos com tipagem estrita. |
 | 🤝 **Honestidade de produto** | Toda simulação é rotulada como tal. Nenhum dado pessoal é enviado ou armazenado, e os contatos usam o domínio reservado `.example`. |
 
@@ -132,7 +134,7 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 ### Experiência mobile
 
 <img src=".github/assets/mobile.png" alt="Quatro telas mobile: hero, menu aberto, planos e resultado da consulta de cobertura" width="100%" />
-<p align="center"><sub>A versão mobile não é a desktop encolhida: tem menu em tela cheia, CTAs em largura total, cards empilhados e ilustrações recortadas para manter a legibilidade.</sub></p>
+<p align="center"><sub>A versão mobile não é a desktop encolhida: tem menu em tela cheia, CTAs em largura total, cards empilhados, ilustração do hero reenquadrada para a coluna estreita e alvos de toque de 44px.</sub></p>
 
 ---
 
@@ -157,6 +159,11 @@ Os tokens (cores, raios, sombras, curvas de easing e keyframes) ficam centraliza
 ## 🚀 Funcionalidades
 
 - **Navegação:** o header nasce transparente sobre o hero e ganha fundo com blur ao rolar. Ele indica a seção ativa e oferece um menu mobile com focus trap, `Esc` e bloqueio de scroll.
+- **Mobile e toque:**
+  - alvos de toque de no mínimo 44×44px (recomendação da Apple e do Google) via variante `pointer-coarse:`, sem inflar a interface para quem usa mouse; links dentro de texto ganham área extra com um `::after` invisível;
+  - no celular, a ilustração do hero cresce até roteador e ícones ocuparem a coluna e é centralizada pelo conteúdo, não pela caixa;
+  - feedback de toque próprio no lugar do retângulo cinza do navegador, `overscroll-behavior: contain` no menu e no modal, e espaço no fim do rodapé para o botão "voltar ao topo" não cobrir o selo do estúdio;
+  - as animações em loop (pulsos de fibra, anéis, LEDs) pausam quando a seção sai da tela, poupando bateria.
 - **Apps e simulador de streaming:**
   - oito apps em órbita ao redor de um hub de fibra, com tooltip de nome e categoria e logos em WebP com *lazy loading*;
   - seletor Start/Pro/Ultra com radios nativos (setas do teclado funcionam sem código extra);
@@ -166,6 +173,7 @@ Os tokens (cores, raios, sombras, curvas de easing e keyframes) ficam centraliza
 - **Consulta de cobertura simulada:**
   - máscara `00000-000` e validação de CEP, com rejeição de sequências como `00000-000`;
   - número obrigatório ou a opção "Endereço sem número";
+  - `Enter` (ou a tecla "próximo" do teclado do celular, via `enterkeyhint`) num CEP válido avança para o número em vez de enviar o formulário pela metade;
   - estado de carregamento, resultado positivo ou de indisponibilidade e nova consulta;
   - resultado determinístico pelo CEP, com a consulta cancelada via `AbortController` se o componente desmontar.
 - **FAQ em accordion:** um item aberto por vez, setas, `Home` e `End` no teclado, e conteúdo que permanece no DOM (bom para SEO) sem entrar na ordem de foco quando fechado.
@@ -326,13 +334,14 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 </details>
 
 <details>
-<summary><strong>8. Conteúdo que não aparecia com rolagem rápida</strong></summary>
+<summary><strong>8. Conteúdo que ficava invisível depois de um salto na página</strong></summary>
 
 <br />
 
 - **Problema:** com saltos sintéticos de 400px a cada 60ms, alguns títulos com animação de entrada continuavam com `opacity: 0`. Os testes não acusavam, porque o Playwright considera visível um elemento transparente. Na prática, isso podia reduzir a cobertura da auditoria de acessibilidade.
-- **Diagnóstico:** roda do mouse, rolagem suave, links do menu e saltos com ritmo humano revelavam tudo. Só a rolagem sintética rápida demais deixava o IntersectionObserver sem callback.
-- **Solução:** os helpers de teste e de captura passaram a rolar em ritmo humano. Um teste de regressão garante que nenhum conteúdo renderizado fica invisível depois de percorrer a página.
+- **Causa:** a revelação usa IntersectionObserver com `once`. Um elemento pulado por inteiro nunca cruza a viewport e não recebe callback. Não era só um artefato de teste: tecla `End`, *fling* rápido no celular ou recarregar a página no meio podiam deixar seções vazias para trás.
+- **Solução:** `revealViewport()` centraliza as opções de revelação com uma margem superior enorme no `rootMargin` (`100000px 0px -8% 0px`). Tudo o que já está acima da tela conta como visto, e a borda inferior continua disparando a animação no momento certo.
+- **Garantia:** um teste salta direto ao fim da página e exige zero conteúdo invisível. Ele falha com a margem antiga e passa com a correção.
 
 </details>
 
@@ -361,6 +370,29 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 
 </details>
 
+<details>
+<summary><strong>11. Perguntas fechadas do FAQ ocupando espaço: o efeito colateral do <code>overflow: clip</code></strong></summary>
+
+<br />
+
+- **Sintoma:** depois da troca descrita no item 10, cada pergunta fechada do FAQ deixava um vão em branco (de 106px a 247px, conforme a tela). O texto estava oculto com `visibility: hidden`, por isso os testes de visibilidade não perceberam.
+- **Causa:** o accordion anima `grid-template-rows` de `0fr` para `1fr`. Um item de grid tem altura mínima automática igual ao conteúdo, a menos que seja container de rolagem. O `overflow: hidden` criava esse container e zerava o mínimo por tabela. O `overflow: clip`, de propósito, não cria, e a linha `0fr` deixou de colapsar.
+- **Solução:** `min-h-0` explícito no wrapper do painel. Uma comparação da altura de todas as seções com a versão anterior confirmou que só o FAQ tinha sido afetado.
+- **Garantia:** o teste do FAQ passou a medir a altura dos cinco painéis fechados (no máximo 1px).
+
+</details>
+
+<details>
+<summary><strong>12. A ilustração do hero parecia empurrada para a esquerda no celular</strong></summary>
+
+<br />
+
+- **Problema:** abaixo de 640px os rótulos das fibras ficam ocultos, então o desenho termina nos ícones, a 73% da caixa. O último quarto ficava vazio, e o roteador tinha só 243px de largura num iPhone de 393px.
+- **Solução:** a caixa cresce até roteador e ícones ocuparem exatamente a coluna (com limite de 36rem) e é centralizada pelo conteúdo, não pelas bordas: `width: min((100% - 2rem) / razão, 36rem)` e `margin-left: (100% - razão × largura - 2rem) / 2`. A razão (`STRAND_END_X / VIEW_W`) vem do TypeScript por variável CSS. Como largura e margem em porcentagem se resolvem contra a mesma coluna, a conta vale em qualquer celular.
+- **Resultado:** roteador de 302px no iPhone 16 (+24%) e margens simétricas de 16px de 320px a 479px, verificadas por teste. O `sizes` da foto acompanha a nova largura.
+
+</details>
+
 ---
 
 ## ✅ Qualidade e testes
@@ -369,22 +401,24 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 | --- | --- | --- |
 | Tipagem | `tsc -b` | ✅ sem erros |
 | Lint (React, hooks, TS, a11y) | oxlint | ✅ 0 avisos |
-| Testes por rodada | Playwright | ✅ **70 passando** (11 unitários, 35 desktop, 24 mobile) |
+| Testes por rodada | Playwright | ✅ **77 passando** (11 unitários, 37 desktop, 29 mobile) |
 | Acessibilidade | axe-core (WCAG 2.1 A/AA) | ✅ 0 violações graves ou críticas |
 | Responsividade | Playwright | ✅ sem scroll horizontal em 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920px |
+| Alvos de toque | Playwright (mobile) | ✅ todos com pelo menos 44×44px |
 | Console | Playwright | ✅ sem erros |
 
 **O que os testes E2E cobrem:**
 - **Navegação:** menu desktop com seção ativa, menu mobile (abrir, `Esc`, navegar, foco), header sólido ao rolar e voltar ao topo com foco restaurado.
 - **Planos:** seleção, resumo em dialog, focus trap, `Esc` com restauração de foco e passagem do plano para a consulta.
-- **Cobertura:** campos obrigatórios, formato do CEP, máscara, carregamento, resultado positivo, indisponibilidade, "sem número" e nova consulta.
-- **FAQ:** um item aberto por vez, setas, `Home`, `End` e `Enter`.
-- **Hero:** a foto do roteador carrega com prioridade, é decorativa, nunca começa transparente e cabe na tela.
+- **Cobertura:** campos obrigatórios, formato do CEP, máscara, `Enter` que avança do CEP ao número, carregamento, resultado positivo, indisponibilidade, "sem número" e nova consulta.
+- **FAQ:** um item aberto por vez, setas, `Home`, `End`, `Enter` e painéis fechados sem ocupar espaço.
+- **Hero:** a foto do roteador carrega com prioridade, é decorativa, nunca começa transparente e cabe na tela. No celular, a ilustração ocupa a coluna e fica centralizada.
+- **Mobile e toque:** todo alvo de toque com pelo menos 44×44px e o botão "voltar ao topo" sem cobrir nenhum controle no fim da página.
 - **CTA final:** os botões funcionam mesmo onde os recortes se sobrepõem à coluna de texto, as fotos carregam, são decorativas e ficam apoiadas no fim da seção mesmo depois de um `scrollIntoView`.
 - **Recortes seguros:** nenhum elemento que recorta decoração pode virar container de rolagem.
 - **Crédito do estúdio:** link externo único, seguro (`window.opener` nulo) e com nome acessível completo.
 - **Simulador:** os 8 apps, as estimativas de cada plano, as setas do teclado nos radios e a sincronização com o plano escolhido nos cards.
-- **Integridade:** links internos apontando para âncoras existentes, carregamento real de todas as imagens (inclusive as *lazy*), conteúdo animado visível após a rolagem, favicon, Open Graph, `prefers-reduced-motion` e skip link.
+- **Integridade:** links internos apontando para âncoras existentes, carregamento real de todas as imagens (inclusive as *lazy*), conteúdo animado visível após a rolagem e após um salto direto ao fim da página, favicon, Open Graph, `prefers-reduced-motion` e skip link.
 
 ### Acessibilidade
 
@@ -400,14 +434,14 @@ Medido no build de produção com Playwright (`PerformanceObserver`), no Microso
 | Métrica | Desktop | Mobile (4G simulado + CPU 4×) |
 | --- | --- | --- |
 | LCP | **≈ 0,4 s** | **≈ 2,1 s** |
-| CLS | 0,0003 | 0,0097 |
+| CLS | 0,0002 | 0,011 |
 | JS principal (gzip) | 115 kB | 115 kB |
 | JS de animação (gzip, sob demanda) | 19 kB | 19 kB |
 | Foto do roteador (WebP com transparência, `srcset`) | 25 kB | 25 kB |
 | Logos dos apps (8 × WebP, *lazy*) | 34 kB | 34 kB |
 | Fotos do CTA (2 × WebP com transparência, *lazy*) | 94 kB | 94 kB |
 
-As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). As ilustrações são SVG inline. A única imagem rasterizada na primeira dobra é a foto do roteador: `srcset` com versões de 346px e 693px, `fetchpriority="high"` e animação só de `transform`, porque ela é o elemento LCP no desktop e um fade de opacidade atrasaria a métrica (medido: 1,6 s com fade, 0,37 s sem). As demais (logos dos apps e fotos do CTA) ficam abaixo da dobra, com *lazy loading* e dimensões declaradas para não causar *layout shift*.
+As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). As ilustrações são SVG inline. A única imagem rasterizada na primeira dobra é a foto do roteador: `srcset` com versões de 346px e 693px, `fetchpriority="high"` e animação só de `transform`, porque ela é o elemento LCP no desktop e um fade de opacidade atrasaria a métrica (medido: 1,6 s com fade, 0,37 s sem). As demais (logos dos apps e fotos do CTA) ficam abaixo da dobra, com *lazy loading* e dimensões declaradas para não causar *layout shift*. As animações em loop pausam quando a seção sai da tela (`animation-play-state`), e no celular só as do hero rodam na primeira dobra.
 
 ---
 
@@ -491,10 +525,10 @@ veltrix-fibra/
     │   └── cta/             # PeopleStage: pessoas, chips e brilho do CTA final
     ├── context/             # Seleção de plano e toasts
     ├── data/                # Conteúdo tipado (planos, apps, FAQ, depoimentos…)
-    ├── hooks/               # useScrolled, useActiveSection, useFocusTrap, useLockBodyScroll, useCoverageCheck
+    ├── hooks/               # useScrolled, useActiveSection, useFocusTrap, useLockBodyScroll, useCoverageCheck, usePauseOffscreenAnimations
     ├── styles/index.css     # Design tokens (Tailwind 4 @theme) e base
     ├── types/               # Tipos compartilhados
-    └── utils/               # Validadores, preços, estimativas de streaming, simulação de cobertura, DOM
+    └── utils/               # Validadores, preços, estimativas de streaming, simulação de cobertura, revelação, DOM
 ```
 
 ---
