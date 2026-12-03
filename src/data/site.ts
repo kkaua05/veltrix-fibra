@@ -1,3 +1,6 @@
+import zynkLogo192 from '../assets/brand/zynk-logo-192.webp?no-inline'
+import zynkLogo96 from '../assets/brand/zynk-logo-96.webp?no-inline'
+
 /**
  * Brand information. Every contact below is explicitly demonstrative:
  * VELTRIX FIBRA is a fictional brand created for a portfolio.
@@ -17,3 +20,12 @@ export const SOCIAL_NETWORKS: { id: SocialNetwork; label: string }[] = [
   { id: 'youtube', label: 'YouTube' },
   { id: 'linkedin', label: 'LinkedIn' },
 ]
+
+/** Studio that designed and built this project (real, unlike the fictional brand). */
+export const STUDIO_CREDIT = {
+  name: 'ZYNK',
+  descriptor: 'Soluções Digitais',
+  handle: '@zynk.solutions',
+  url: 'https://www.instagram.com/zynk.solutions/',
+  logo: { src: zynkLogo96, src2x: zynkLogo192 },
+} as const

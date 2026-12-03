@@ -5,6 +5,7 @@ import { useToast } from '../../context/toast'
 import { Logo } from '../ui/Logo'
 import { SocialIcon } from '../ui/SocialIcon'
 import { Container } from './Container'
+import { StudioCredit } from './StudioCredit'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -110,12 +111,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs leading-relaxed text-white/50 md:flex-row md:items-start md:justify-between md:gap-10">
-          <p className="shrink-0">© {CURRENT_YEAR} VELTRIX FIBRA. Projeto de portfólio.</p>
-          <p className="max-w-2xl md:text-right">
-            VELTRIX FIBRA é uma marca fictícia. Planos, preços, depoimentos e contatos desta página são demonstrativos
-            e não representam uma empresa, oferta ou pessoa real.
-          </p>
+        <div className="mt-16 flex flex-col gap-8 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="space-y-2 text-xs leading-relaxed text-white/50">
+            <p>© {CURRENT_YEAR} VELTRIX FIBRA. Projeto de portfólio.</p>
+            <p className="max-w-xl">
+              VELTRIX FIBRA é uma marca fictícia. Planos, preços, depoimentos e contatos desta página são
+              demonstrativos e não representam uma empresa, oferta ou pessoa real.
+            </p>
+          </div>
+          <StudioCredit />
         </div>
       </Container>
     </footer>

@@ -82,14 +82,26 @@ test.describe('Carregamento e SEO', () => {
     }
   })
 
-  test('todos os links internos apontam para âncoras existentes', async ({ page }) => {
+  test('links internos apontam para âncoras existentes e o único externo abre com segurança', async ({ page }) => {
     await page.goto('/')
-    const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
-    expect(hrefs.length).toBeGreaterThan(10)
-    for (const href of hrefs) {
-      expect(href, 'somente navegação interna').toMatch(/^#[a-z-]+$/)
+    const links = await page.locator('a[href]').evaluateAll((elements) =>
+      elements.map((link) => ({
+        href: link.getAttribute('href') ?? '',
+        target: link.getAttribute('target'),
+        rel: link.getAttribute('rel') ?? '',
+      })),
+    )
+    const internal = links.filter((link) => link.href.startsWith('#'))
+    const external = links.filter((link) => !link.href.startsWith('#'))
+    expect(internal.length).toBeGreaterThan(10)
+    for (const { href } of internal) {
+      expect(href).toMatch(/^#[a-z-]+$/)
       await expect(page.locator(href), href).toHaveCount(1)
     }
+    // The studio credit is the only way out of the page, and it never exposes window.opener.
+    expect(external).toEqual([
+      { href: 'https://www.instagram.com/zynk.solutions/', target: '_blank', rel: 'noopener noreferrer' },
+    ])
   })
 
   test('todas as imagens carregam, inclusive as lazy', async ({ page }) => {
@@ -493,6 +505,27 @@ test.describe('Rodapé', () => {
     await expect(page.getByText(/a marca é fictícia/)).toBeVisible()
     await page.getByRole('button', { name: 'Fechar aviso' }).click()
     await expect(page.getByText(/a marca é fictícia/)).toBeHidden()
+  })
+})
+
+test.describe('Crédito do estúdio', () => {
+  test('selo da ZYNK leva ao Instagram com nome acessível completo', async ({ page }) => {
+    await page.goto('/')
+    const credit = page.getByRole('link', { name: /ZYNK/ })
+    await credit.scrollIntoViewIfNeeded()
+    await expect(credit).toBeVisible()
+    await expect(page.getByText('Design e desenvolvimento')).toBeVisible()
+    await expect(credit).toHaveAccessibleName(/ZYNK Soluções Digitais.*no Instagram \(abre em nova aba\)/)
+    await expect(credit.locator('img')).toHaveAttribute('alt', '')
+    await expect
+      .poll(() => credit.locator('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0))
+      .toBe(true)
+
+    // Opens the real profile in a new tab (the request is not awaited: no external traffic in tests).
+    await page.context().route('https://www.instagram.com/**', (route) => route.fulfill({ status: 200, body: 'ok' }))
+    const [popup] = await Promise.all([page.waitForEvent('popup'), credit.click()])
+    await expect(popup).toHaveURL('https://www.instagram.com/zynk.solutions/')
+    expect(await popup.evaluate(() => window.opener)).toBeNull()
   })
 })
 
