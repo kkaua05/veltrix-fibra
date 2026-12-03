@@ -50,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => setToast(null)}
-                className="-my-1 grid size-8 shrink-0 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                className="relative -my-1 grid size-8 shrink-0 place-items-center rounded-full after:absolute after:-inset-1.5 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
                 aria-label="Fechar aviso"
               >
                 <X aria-hidden="true" className="size-4" />

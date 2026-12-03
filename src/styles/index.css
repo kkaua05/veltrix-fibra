@@ -138,7 +138,17 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1rem);
     -webkit-text-size-adjust: 100%;
+    /* The grey tap rectangle ignores rounded shapes; pressed states below replace it */
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--color-ink);
+  }
+
+  /* Touch feedback: links and controls dim while pressed. Being in the base layer,
+     any opacity set by a component utility (hidden, disabled) still wins. */
+  @media (pointer: coarse) {
+    :where(a[href], button, label):active {
+      opacity: 0.72;
+    }
   }
 
   body {

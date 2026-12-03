@@ -57,7 +57,7 @@ export function Header() {
         )}
       />
       <Container className="flex h-(--header-height) items-center justify-between gap-4">
-        <a id={BRAND_LINK_ID} href="#inicio" className="-m-1 rounded-lg p-1" aria-label="VELTRIX FIBRA, ir para o início">
+        <a id={BRAND_LINK_ID} href="#inicio" className="-m-1 block rounded-lg p-1 pointer-coarse:py-1.5" aria-label="VELTRIX FIBRA, ir para o início">
           <Logo />
         </a>
 
@@ -71,7 +71,7 @@ export function Header() {
                     href={`#${item.id}`}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'relative inline-flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-300 xl:px-4',
+                      'relative inline-flex h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-300 xl:px-4 pointer-coarse:h-11',
                       isActive ? 'text-white' : 'text-white/70 hover:text-white',
                     )}
                   >

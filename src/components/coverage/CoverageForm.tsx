@@ -112,7 +112,7 @@ export function CoverageForm({ loading, selectedPlan, focusOnMount = false, onSu
         />
       </div>
 
-      <label className="flex w-fit cursor-pointer items-center gap-3 text-sm text-white/80 select-none">
+      <label className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-sm text-white/80 select-none">
         <span className="relative grid size-5 shrink-0 place-items-center">
           <input
             type="checkbox"
@@ -138,7 +138,10 @@ export function CoverageForm({ loading, selectedPlan, focusOnMount = false, onSu
               {selectedPlan.name}, {selectedPlan.speedMbps} Mega
             </strong>
           </span>
-          <a href="#planos" className="rounded-sm font-semibold text-lime underline-offset-4 hover:underline">
+          <a
+            href="#planos"
+            className="relative rounded-sm font-semibold text-lime underline-offset-4 after:absolute after:-inset-x-2 after:-inset-y-3 hover:underline"
+          >
             Trocar plano
           </a>
         </div>

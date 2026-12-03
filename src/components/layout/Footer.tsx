@@ -9,8 +9,10 @@ import { StudioCredit } from './StudioCredit'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
+// Touch screens get 44px rows (Apple/Google guideline); mouse users keep the compact list.
 const linkClass =
-  'inline-flex rounded-sm text-sm text-mist transition-colors duration-200 hover:text-white'
+  'inline-flex items-center rounded-sm text-sm text-mist transition-colors duration-200 hover:text-white pointer-coarse:min-h-11 pointer-coarse:min-w-11'
+const listClass = 'mt-5 space-y-3.5 pointer-coarse:mt-3 pointer-coarse:space-y-0'
 
 function ColumnTitle({ children, id }: { children: string; id?: string }) {
   return (
@@ -29,10 +31,11 @@ export function Footer() {
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-400/60 to-transparent"
       />
-      <Container className="pt-20 pb-10">
+      {/* Extra bottom space on phones so the floating "back to top" button never covers the studio credit */}
+      <Container className="pt-20 pb-24 sm:pb-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <a href="#inicio" className="-m-1 inline-flex rounded-lg p-1" aria-label="VELTRIX FIBRA, ir para o início">
+            <a href="#inicio" className="-m-1 inline-flex rounded-lg p-1 pointer-coarse:py-1.5" aria-label="VELTRIX FIBRA, ir para o início">
               <Logo />
             </a>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-mist">{SITE.description}</p>
@@ -59,7 +62,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:col-span-8 lg:pl-8">
             <nav aria-labelledby="footer-nav-title">
               <ColumnTitle id="footer-nav-title">Navegação</ColumnTitle>
-              <ul className="mt-5 space-y-3.5">
+              <ul className={listClass}>
                 {NAV_ITEMS.map((item) => (
                   <li key={item.id}>
                     <a href={`#${item.id}`} className={linkClass}>
@@ -72,7 +75,7 @@ export function Footer() {
 
             <nav aria-labelledby="footer-plans-title">
               <ColumnTitle id="footer-plans-title">Planos</ColumnTitle>
-              <ul className="mt-5 space-y-3.5">
+              <ul className={listClass}>
                 {PLANS.map((plan) => (
                   <li key={plan.id}>
                     <a href="#planos" className={linkClass}>
@@ -85,7 +88,7 @@ export function Footer() {
 
             <div id="atendimento" className="col-span-2 scroll-mt-28 sm:col-span-1">
               <ColumnTitle>Atendimento</ColumnTitle>
-              <ul className="mt-5 space-y-3.5">
+              <ul className={listClass}>
                 <li>
                   <a href="#faq" className={linkClass}>
                     Dúvidas frequentes

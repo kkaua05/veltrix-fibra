@@ -91,7 +91,7 @@ export function Accordion({ items, defaultOpenId = null }: AccordionProps) {
                   {item.link && (
                     <a
                       href={item.link.href}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
+                      className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors after:absolute after:-inset-x-2 after:-inset-y-3 hover:decoration-brand"
                     >
                       {item.link.label}
                     </a>

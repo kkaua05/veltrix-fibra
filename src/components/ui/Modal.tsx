@@ -50,7 +50,7 @@ export function Modal({
             aria-labelledby={labelledBy}
             aria-describedby={describedBy}
             tabIndex={-1}
-            className="relative m-0 max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto rounded-[1.75rem] border-0 bg-white p-0 text-ink shadow-lift outline-none"
+            className="relative m-0 max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[1.75rem] border-0 bg-white p-0 text-ink shadow-lift outline-none"
             initial={{ opacity: 0, y: 32, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -60,7 +60,7 @@ export function Modal({
               type="button"
               onClick={onClose}
               className={cn(
-                'absolute top-4 right-4 z-10 grid size-10 place-items-center rounded-full transition-colors',
+                'absolute top-4 right-4 z-10 grid size-10 place-items-center rounded-full transition-colors pointer-coarse:size-11',
                 closeTone === 'on-dark'
                   ? 'text-white/80 [--ring:var(--color-lime)] hover:bg-white/15 hover:text-white'
                   : 'text-slate hover:bg-cloud hover:text-ink',

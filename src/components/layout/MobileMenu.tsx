@@ -25,7 +25,7 @@ export function MobileMenu({ open, activeId, onNavigate }: MobileMenuProps) {
       {open && (
         <m.div
           id="mobile-menu"
-          className="fixed inset-x-0 top-(--header-height) bottom-0 overflow-y-auto bg-brand-950 lg:hidden"
+          className="fixed inset-x-0 top-(--header-height) bottom-0 overflow-y-auto overscroll-contain bg-brand-950 lg:hidden"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}

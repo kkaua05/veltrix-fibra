@@ -187,7 +187,7 @@ export function AppOrbit({ speedMbps }: AppOrbitProps) {
             {speedMbps}
           </m.span>
         </AnimatePresence>
-        <span className="mt-[0.4cqw] text-[max(7px,1.6cqw)] font-semibold tracking-[0.12em] text-lime">MEGA</span>
+        <span className="mt-[0.4cqw] text-[max(10px,1.6cqw)] font-semibold tracking-[0.12em] text-lime">MEGA</span>
       </div>
 
       {/* App icons */}
@@ -219,7 +219,7 @@ export function AppOrbit({ speedMbps }: AppOrbitProps) {
                 )}
               >
                 <span className="block font-semibold text-white">{app.name}</span>
-                <span className="block text-[0.6875rem] text-white/60">{app.category}</span>
+                <span className="block text-xs text-white/60">{app.category}</span>
               </span>
             </m.li>
           )

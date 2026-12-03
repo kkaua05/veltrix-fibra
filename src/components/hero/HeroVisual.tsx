@@ -263,7 +263,7 @@ export function HeroVisual() {
             <Gauge className="size-4 xl:size-5" strokeWidth={2} />
           </span>
           <span className="leading-tight">
-            <span className="block text-[0.6875rem] text-white/65 xl:text-xs">Planos de até</span>
+            <span className="block text-xs text-white/65">Planos de até</span>
             <span className="block font-display text-sm font-semibold text-white xl:text-base">900 Mega</span>
           </span>
         </div>

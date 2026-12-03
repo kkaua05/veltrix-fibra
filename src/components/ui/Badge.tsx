@@ -21,7 +21,7 @@ export function Badge({ tone = 'signal', dot = false, className, children }: Bad
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[0.6875rem] leading-none font-bold tracking-[0.14em]',
+        'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs leading-none font-bold tracking-[0.14em]',
         TONES[tone],
         className,
       )}

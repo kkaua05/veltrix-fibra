@@ -35,7 +35,7 @@ function SceneChip({ chip, indicator, visibleFrom, className, floatDelay }: Scen
           <Icon className="size-[1.125rem]" strokeWidth={2} />
         </span>
         <span className="leading-tight">
-          <span className="block text-[0.6875rem] text-white/70">{chip.title}</span>
+          <span className="block text-xs text-white/70">{chip.title}</span>
           <span className="block font-display text-sm font-semibold whitespace-nowrap text-white">{chip.detail}</span>
         </span>
         {indicator}

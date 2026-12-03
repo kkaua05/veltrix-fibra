@@ -30,7 +30,7 @@ export function StudioCredit() {
         />
         <span className="grid gap-1 leading-none">
           <span className="font-display text-base font-bold tracking-[0.06em]">{name}</span>{' '}
-          <span className="text-[0.625rem] font-semibold tracking-[0.12em] uppercase opacity-75">{descriptor}</span>
+          <span className="text-[0.6875rem] font-semibold tracking-[0.1em] uppercase opacity-75">{descriptor}</span>
         </span>{' '}
         {/* On very narrow screens the handle is dropped so the pill never wraps. */}
         <span className="border-l border-white/20 pl-3 text-xs font-semibold transition-colors duration-300 group-hover:border-ink/25 max-[22.5rem]:hidden">

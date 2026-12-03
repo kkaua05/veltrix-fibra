@@ -545,6 +545,56 @@ test.describe('Crédito do estúdio', () => {
   })
 })
 
+test.describe('Mobile e toque', () => {
+  test.skip(({ isMobile }) => !isMobile, 'somente telas de toque')
+
+  test('todo alvo de toque tem pelo menos 44×44 px', async ({ page }) => {
+    await page.goto('/')
+    const undersized = await page.evaluate(() => {
+      // An absolutely positioned ::after enlarges the hit area of inline links.
+      const hitArea = (element: Element) => {
+        const rect = element.getBoundingClientRect()
+        const after = getComputedStyle(element, '::after')
+        if (after.content === 'none' || after.position !== 'absolute') return { width: rect.width, height: rect.height }
+        return {
+          width: Math.max(rect.width, rect.width - parseFloat(after.left) - parseFloat(after.right)),
+          height: Math.max(rect.height, rect.height - parseFloat(after.top) - parseFloat(after.bottom)),
+        }
+      }
+      return [...document.querySelectorAll('a[href], button, label:has(input)')]
+        .filter(
+          (element) =>
+            element.getClientRects().length > 0 &&
+            getComputedStyle(element).visibility !== 'hidden' &&
+            !element.closest('[aria-hidden="true"], .sr-only'),
+        )
+        .map((element) => ({ name: (element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40), ...hitArea(element) }))
+        .filter((target) => target.width < 43.5 || target.height < 43.5)
+        .map((target) => `${target.name} (${Math.round(target.width)}×${Math.round(target.height)})`)
+    })
+    expect(undersized).toEqual([])
+  })
+
+  test('botão "Voltar ao topo" não cobre nenhum controle no fim da página', async ({ page }) => {
+    await page.goto('/')
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+    const fab = page.getByRole('button', { name: 'Voltar ao topo' })
+    await expect(fab).toBeVisible()
+    await expect(fab).toHaveCSS('opacity', '1')
+    const covered = await fab.evaluate((button) => {
+      const f = button.getBoundingClientRect()
+      return [...document.querySelectorAll('a[href], button')]
+        .filter((element) => element !== button && element.getClientRects().length > 0)
+        .filter((element) => {
+          const r = element.getBoundingClientRect()
+          return r.left < f.right && r.right > f.left && r.top < f.bottom && r.bottom > f.top
+        })
+        .map((element) => (element.getAttribute('aria-label') ?? element.textContent ?? '').trim().slice(0, 40))
+    })
+    expect(covered).toEqual([])
+  })
+})
+
 test.describe('Responsividade', () => {
   for (const width of VIEWPORT_WIDTHS) {
     test(`sem scroll horizontal e navegação adequada em ${width}px`, async ({ page, isMobile }) => {

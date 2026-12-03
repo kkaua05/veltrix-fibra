@@ -51,7 +51,7 @@ export function PlanSimulator({ plan, isChosen, onSimulate, onChoose }: PlanSimu
                 />
                 <span
                   className={cn(
-                    'flex items-baseline justify-center gap-1.5 rounded-full px-2 py-2.5 text-sm font-semibold transition-[background-color,color] duration-300 ease-out-expo',
+                    'flex items-baseline justify-center gap-1.5 rounded-full px-2 py-2.5 text-sm font-semibold pointer-coarse:py-3 transition-[background-color,color] duration-300 ease-out-expo',
                     'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime',
                     checked ? 'bg-lime text-ink' : 'text-white/75 hover:bg-white/[0.07] hover:text-white',
                   )}
