@@ -50,6 +50,14 @@ export interface StreamingApp {
   logo: string
 }
 
+export interface LifestyleScene {
+  /** URL of the transparent WebP cut-out, resolved by Vite. */
+  image: string
+  width: number
+  height: number
+  chip: { icon: LucideIcon; title: string; detail: string }
+}
+
 export type CoverageStatus = 'available' | 'unavailable'
 
 export interface CoverageResult {

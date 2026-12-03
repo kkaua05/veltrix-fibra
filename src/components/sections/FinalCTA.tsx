@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react'
+import { PeopleStage } from '../cta/PeopleStage'
 import { Container } from '../layout/Container'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
@@ -64,18 +65,22 @@ function ConvergingFibers() {
   )
 }
 
+/**
+ * Closing call to action. The message stays centered (as the brief asks) and two
+ * people enjoying the connection frame it, resting on the section's bottom edge.
+ */
 export function FinalCTA() {
   return (
     <section
       aria-labelledby="cta-title"
-      className="theme-dark relative isolate overflow-hidden bg-brand py-28 text-white md:py-40"
+      className="theme-dark relative isolate overflow-hidden bg-brand pt-24 text-white md:pt-32 xl:pt-0"
     >
       <ConvergingFibers />
-      <Container className="text-center">
-        <Reveal>
+      <Container className="relative xl:flex xl:min-h-[42rem] xl:items-center">
+        <Reveal className="relative z-10 mx-auto text-center xl:max-w-[40rem] xl:py-28">
           <h2
             id="cta-title"
-            className="mx-auto max-w-4xl text-[2.375rem] leading-[1.04] font-bold tracking-[-0.045em] xs:text-5xl md:text-6xl lg:text-[4.5rem]"
+            className="mx-auto max-w-4xl text-[2.375rem] leading-[1.04] font-bold tracking-[-0.045em] xs:text-5xl md:text-6xl lg:text-[4.5rem] xl:text-[3.75rem]"
           >
             Pronto para experimentar uma nova conexão?
           </h2>
@@ -91,6 +96,8 @@ export function FinalCTA() {
             </Button>
           </div>
         </Reveal>
+
+        <PeopleStage />
       </Container>
     </section>
   )

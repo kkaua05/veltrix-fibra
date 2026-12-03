@@ -406,6 +406,31 @@ test.describe('Apps e simulador de streaming', () => {
   })
 })
 
+test.describe('CTA final', () => {
+  test('pessoas decorativas carregam e não bloqueiam os botões', async ({ page }) => {
+    await page.goto('/')
+    const cta = page.locator('section[aria-labelledby="cta-title"]')
+    const people = cta.locator('img')
+    await expect(people).toHaveCount(2)
+    for (const person of await people.all()) {
+      // Decorative photos: empty alt inside a scene hidden from assistive technology.
+      await expect(person).toHaveAttribute('alt', '')
+      await person.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => person.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0))
+        .toBe(true)
+    }
+    await expect(cta.locator('[aria-hidden="true"]:has(img)')).toHaveCount(1)
+
+    // Clicks reach the buttons even where the cut-outs overlap the text column.
+    await cta.getByRole('link', { name: 'Escolher meu plano' }).click()
+    await expect(page.getByRole('heading', { name: 'Encontre a velocidade ideal para você.' })).toBeInViewport()
+    await cta.scrollIntoViewIfNeeded()
+    await cta.getByRole('link', { name: 'Consultar cobertura' }).click()
+    await expect(page.getByRole('heading', { name: 'Sua região já está conectada?' })).toBeInViewport()
+  })
+})
+
 test.describe('Rodapé', () => {
   test('redes sociais demonstrativas exibem um aviso honesto', async ({ page }) => {
     await page.goto('/')

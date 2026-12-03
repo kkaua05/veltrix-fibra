@@ -50,6 +50,7 @@
   --animate-led: led 2.4s ease-in-out infinite;
   --animate-streak: streak 1.6s linear infinite;
   --animate-scan: scan 7s var(--ease-in-out-soft) infinite;
+  --animate-eq: eq 1.1s var(--ease-in-out-soft) infinite;
 
   @keyframes fiber-flow {
     from {
@@ -91,6 +92,16 @@
     }
     50% {
       opacity: 0.45;
+    }
+  }
+
+  @keyframes eq {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
     }
   }
 
