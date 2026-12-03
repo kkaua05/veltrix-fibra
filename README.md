@@ -10,12 +10,12 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Motion](https://img.shields.io/badge/Motion-14-FFF312?logo=framer&logoColor=black)](https://motion.dev/)
-[![Playwright](https://img.shields.io/badge/testes-60%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
+[![Playwright](https://img.shields.io/badge/testes-64%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
 [![Acessibilidade](https://img.shields.io/badge/axe%20WCAG%202.1%20AA-0%20viola%C3%A7%C3%B5es%20graves-7B2FF7)](#acessibilidade)
 [![License](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](./LICENSE)
 
 > [!NOTE]
-> **VELTRIX FIBRA é uma marca fictícia, criada para portfólio.** Planos, preços, depoimentos e contatos são demonstrativos. As logos de apps de terceiros aparecem apenas para ilustrar o uso da conexão e pertencem aos seus donos, sem qualquer parceria. A consulta de cobertura é simulada no navegador: nenhum dado é enviado ou armazenado, e nenhuma contratação ou pagamento acontece.
+> **VELTRIX FIBRA é uma marca fictícia, criada para portfólio.** Planos, preços, depoimentos e contatos são demonstrativos. As logos de apps de terceiros aparecem apenas para ilustrar o uso da conexão e pertencem aos seus donos, sem qualquer parceria. As fotos de pessoas são ilustrativas e não representam clientes. A consulta de cobertura é simulada no navegador: nenhum dado é enviado ou armazenado, e nenhuma contratação ou pagamento acontece.
 
 <details>
 <summary><strong>English summary</strong></summary>
@@ -28,8 +28,9 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 - An interactive streaming simulator: the apps people use orbit a fiber hub, and each plan shows how many 4K screens and how fast a download it handles.
 - An honest, fully client-side coverage check with CEP (Brazilian ZIP code) validation, loading and result states.
 - An accessible plan-selection dialog and a keyboard-navigable FAQ.
-- **60 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
-- Measured **LCP of ≈ 0.3 s on desktop and ≈ 2.1 s on a throttled mobile profile, with CLS ≈ 0**.
+- A campaign-style closing CTA with two people cut out by an AI segmentation pipeline (mask fusion + foreground color decontamination).
+- **64 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
+- Measured **LCP under 0.4 s on desktop and ≈ 2.1 s on a throttled mobile profile, with CLS ≈ 0**.
 
 </details>
 
@@ -57,10 +58,11 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 | | |
 | --- | --- |
 | 🎨 **Direção de arte original** | O hero é uma composição em SVG desenhada do zero, sem banco de imagens: um fio de luz entra no roteador e se divide em possibilidades. |
-| ⚡ **Performance medida** | LCP de **≈ 0,3 s** no desktop e **≈ 2,1 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
+| ⚡ **Performance medida** | LCP **abaixo de 0,4 s** no desktop e **≈ 2,1 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
 | ♿ **Acessibilidade auditada** | Zero violações graves no axe-core (WCAG 2.1 AA). Inclui focus trap, skip link, navegação por teclado e `prefers-reduced-motion`. |
 | 📺 **Simulador interativo** | Os apps de streaming orbitam um hub de fibra. Ao escolher um plano, os pulsos de luz aceleram e as estimativas de uso se atualizam. |
-| 🧪 **60 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
+| 📸 **Fotos recortadas com IA** | No CTA final, duas pessoas sem fundo ladeiam a mensagem. Os recortes vêm de um pipeline que combina modelos de segmentação e remove o vazamento de cor nos cabelos. |
+| 🧪 **64 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
 | 🧱 **Arquitetura limpa** | Conteúdo separado da apresentação, design tokens centralizados, hooks reutilizáveis e componentes pequenos com tipagem estrita. |
 | 🤝 **Honestidade de produto** | Toda simulação é rotulada como tal. Nenhum dado pessoal é enviado ou armazenado, e os contatos usam o domínio reservado `.example`. |
 
@@ -122,6 +124,11 @@ A premium landing page for a fictional fiber-optic internet provider, built with
   </tr>
 </table>
 
+### CTA final
+
+<img src=".github/assets/section-cta.png" alt="CTA final em azul com a mensagem centralizada, um homem trabalhando no notebook à esquerda e uma mulher ouvindo música à direita, com chips flutuantes" width="100%" />
+<p align="center"><sub>Composição de campanha: a mensagem segue centralizada e as pessoas, recortadas sem fundo, se apoiam na borda da seção. No mobile, elas formam uma cena em camadas abaixo dos botões.</sub></p>
+
 ### Experiência mobile
 
 <img src=".github/assets/mobile.png" alt="Quatro telas mobile: hero, menu aberto, planos e resultado da consulta de cobertura" width="100%" />
@@ -162,6 +169,7 @@ Os tokens (cores, raios, sombras, curvas de easing e keyframes) ficam centraliza
   - estado de carregamento, resultado positivo ou de indisponibilidade e nova consulta;
   - resultado determinístico pelo CEP, com a consulta cancelada via `AbortController` se o componente desmontar.
 - **FAQ em accordion:** um item aberto por vez, setas, `Home` e `End` no teclado, e conteúdo que permanece no DOM (bom para SEO) sem entrar na ordem de foco quando fechado.
+- **CTA final com pessoas:** duas fotos com fundo removido, chips de vidro (um com equalizador animado) e entrada subindo da borda. Usa uma única estrutura de DOM que vira camada absoluta a partir de `xl` e cena em fluxo abaixo disso. As fotos são decorativas (`alt=""`) e não bloqueiam os cliques.
 - **Voltar ao topo:** um anel mostra o progresso de leitura, atualizado direto no DOM, sem re-render.
 - **Redes sociais demonstrativas:** exibem um aviso honesto em vez de levar a perfis inexistentes.
 - **SEO:** HTML semântico, hierarquia de headings, meta description, Open Graph e Twitter Card com imagem 1200×630, além de favicon SVG e apple-touch-icon.
@@ -202,6 +210,7 @@ flowchart TD
     PSP --> BackToTop
     Main --> Hero & Highlights & Plans & Benefits & Technology & Coverage & Testimonials & FAQ & FinalCTA
     Benefits --> Showcase["StreamingShowcase<br/>AppOrbit + PlanSimulator"]
+    FinalCTA --> Stage["PeopleStage<br/>recortes + chips"]
     Data[("src/data<br/>conteúdo tipado")] -.-> Plans & Benefits & Showcase & Technology & Testimonials & FAQ
 ```
 
@@ -326,6 +335,18 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 
 </details>
 
+<details>
+<summary><strong>9. Remover o fundo das fotos sem perder cabelo, tênis e puff</strong></summary>
+
+<br />
+
+- **Problema:** um recorte por cor era inviável. O tênis e a camiseta brancos do homem desapareceriam com o fundo branco, e o suéter roxo da mulher se confunde com o fundo roxo.
+- **Comparação:** três modelos de segmentação ([rembg](https://github.com/danielgatis/rembg)) foram avaliados sobre o azul da marca. Para a mulher, o BiRefNet preservou os cachos e o celular, enquanto o ISNet deixou halo roxo e o U²-Net cortou o celular. Para o homem, nenhum serviu sozinho: o BiRefNet apagava metade do puff, e o ISNet mantinha o puff, mas criava um "fantasma" perto do tênis.
+- **Solução:** fusão de máscaras. O BiRefNet cuida da pessoa e do cabelo, e do ISNet entra apenas a área sólida (opacidade ≥ 0,85) mais 3px de borda, o que elimina o fantasma. Em seguida, a estimativa de cor do primeiro plano (`pymatting`) remove o branco e o roxo do fundo dos fios semitransparentes.
+- **Resultado:** WebP com transparência, de 35 kB e 59 kB, carregados com *lazy loading*.
+
+</details>
+
 ---
 
 ## ✅ Qualidade e testes
@@ -334,7 +355,7 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 | --- | --- | --- |
 | Tipagem | `tsc -b` | ✅ sem erros |
 | Lint (React, hooks, TS, a11y) | oxlint | ✅ 0 avisos |
-| Testes por rodada | Playwright | ✅ **60 passando** (11 unitários, 30 desktop, 19 mobile) |
+| Testes por rodada | Playwright | ✅ **64 passando** (11 unitários, 32 desktop, 21 mobile) |
 | Acessibilidade | axe-core (WCAG 2.1 A/AA) | ✅ 0 violações graves ou críticas |
 | Responsividade | Playwright | ✅ sem scroll horizontal em 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920px |
 | Console | Playwright | ✅ sem erros |
@@ -344,6 +365,7 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 - **Planos:** seleção, resumo em dialog, focus trap, `Esc` com restauração de foco e passagem do plano para a consulta.
 - **Cobertura:** campos obrigatórios, formato do CEP, máscara, carregamento, resultado positivo, indisponibilidade, "sem número" e nova consulta.
 - **FAQ:** um item aberto por vez, setas, `Home`, `End` e `Enter`.
+- **CTA final:** os botões funcionam mesmo onde os recortes se sobrepõem à coluna de texto, e as fotos carregam e são decorativas.
 - **Simulador:** os 8 apps, as estimativas de cada plano, as setas do teclado nos radios e a sincronização com o plano escolhido nos cards.
 - **Integridade:** links internos apontando para âncoras existentes, carregamento real de todas as imagens (inclusive as *lazy*), conteúdo animado visível após a rolagem, favicon, Open Graph, `prefers-reduced-motion` e skip link.
 
@@ -360,13 +382,14 @@ Medido no build de produção com Playwright (`PerformanceObserver`), no Microso
 
 | Métrica | Desktop | Mobile (4G simulado + CPU 4×) |
 | --- | --- | --- |
-| LCP | **≈ 0,3 s** | **≈ 2,1 s** |
+| LCP | **< 0,4 s** | **≈ 2,1 s** |
 | CLS | 0,0003 | 0,0097 |
-| JS principal (gzip) | 114 kB | 114 kB |
+| JS principal (gzip) | 115 kB | 115 kB |
 | JS de animação (gzip, sob demanda) | 19 kB | 19 kB |
 | Logos dos apps (8 × WebP, *lazy*) | 34 kB | 34 kB |
+| Fotos do CTA (2 × WebP com transparência, *lazy*) | 94 kB | 94 kB |
 
-As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). As ilustrações são SVG inline, e as únicas imagens rasterizadas são as logos dos apps, abaixo da dobra e com *lazy loading*.
+As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). As ilustrações são SVG inline, e as únicas imagens rasterizadas (logos dos apps e fotos do CTA) ficam abaixo da dobra, com *lazy loading* e dimensões declaradas para não causar *layout shift*.
 
 ---
 
@@ -432,7 +455,9 @@ veltrix-fibra/
 │   ├── generate-social-assets.ts
 │   └── shared.ts
 └── src/
-    ├── assets/apps/         # Logos dos apps em WebP otimizado
+    ├── assets/
+    │   ├── apps/            # Logos dos apps em WebP otimizado
+    │   └── people/          # Fotos do CTA, recortadas com transparência
     ├── components/
     │   ├── layout/          # Header, MobileMenu, Footer, Container, BackToTop
     │   ├── sections/        # Hero, Highlights, Plans, Benefits, Technology, Coverage, Testimonials, FAQ, FinalCTA
@@ -442,7 +467,8 @@ veltrix-fibra/
     │   ├── benefits/        # BenefitArt: artes que reagem ao hover
     │   ├── streaming/       # StreamingShowcase, AppOrbit, PlanSimulator
     │   ├── technology/      # FiberCable: ilustração do cabo
-    │   └── coverage/        # CoverageCard, CoverageForm, CoverageResultView
+    │   ├── coverage/        # CoverageCard, CoverageForm, CoverageResultView
+    │   └── cta/             # PeopleStage: pessoas, chips e brilho do CTA final
     ├── context/             # Seleção de plano e toasts
     ├── data/                # Conteúdo tipado (planos, apps, FAQ, depoimentos…)
     ├── hooks/               # useScrolled, useActiveSection, useFocusTrap, useLockBodyScroll, useCoverageCheck

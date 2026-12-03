@@ -97,6 +97,7 @@ async function captureDesktop(browser: Browser, baseUrl: string): Promise<Buffer
     ['#tecnologia', 'section-technology.png'],
     ['#depoimentos', 'section-testimonials.png'],
     ['#faq', 'section-faq.png'],
+    ['section[aria-labelledby="cta-title"]', 'section-cta.png'],
   ]
   for (const [selector, name] of sections) await shootElement(page.locator(selector), name)
 
