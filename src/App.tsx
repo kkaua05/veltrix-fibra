@@ -14,10 +14,13 @@ import { Technology } from './components/sections/Technology'
 import { Testimonials } from './components/sections/Testimonials'
 import { PlanSelectionProvider } from './context/PlanSelectionProvider'
 import { ToastProvider } from './context/ToastProvider'
+import { usePauseOffscreenAnimations } from './hooks/usePauseOffscreenAnimations'
 
 const loadMotionFeatures = () => import('./utils/motion-features').then((module) => module.default)
 
 export default function App() {
+  usePauseOffscreenAnimations()
+
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadMotionFeatures} strict>

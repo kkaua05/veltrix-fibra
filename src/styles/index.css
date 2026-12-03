@@ -185,6 +185,14 @@
     outline-offset: 3px;
   }
 
+  /* Regions out of view hold their loops (see usePauseOffscreenAnimations). Important
+     because the animate-* utilities set the shorthand, which resets the play state. */
+  [data-offscreen] *,
+  [data-offscreen] *::before,
+  [data-offscreen] *::after {
+    animation-play-state: paused !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
