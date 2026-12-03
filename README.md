@@ -10,7 +10,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Motion](https://img.shields.io/badge/Motion-14-FFF312?logo=framer&logoColor=black)](https://motion.dev/)
-[![Playwright](https://img.shields.io/badge/testes-66%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
+[![Playwright](https://img.shields.io/badge/testes-70%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
 [![Acessibilidade](https://img.shields.io/badge/axe%20WCAG%202.1%20AA-0%20viola%C3%A7%C3%B5es%20graves-7B2FF7)](#acessibilidade)
 [![License](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](./LICENSE)
 
@@ -29,8 +29,8 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 - An honest, fully client-side coverage check with CEP (Brazilian ZIP code) validation, loading and result states.
 - An accessible plan-selection dialog and a keyboard-navigable FAQ.
 - A campaign-style closing CTA with two people cut out by an AI segmentation pipeline (mask fusion + foreground color decontamination).
-- **66 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
-- Measured **LCP under 0.4 s on desktop and ≈ 2.1 s on a throttled mobile profile, with CLS ≈ 0**.
+- **70 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
+- Measured **LCP ≈ 0.4 s on desktop and ≈ 2.1 s on a throttled mobile profile, with CLS ≈ 0**.
 
 </details>
 
@@ -58,11 +58,11 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 | | |
 | --- | --- |
 | 🎨 **Direção de arte original** | No hero, um fio de luz chega a um roteador real (foto recortada com IA, com os LEDs acesos na cor da marca) e se divide em fibras SVG que levam a cada possibilidade. |
-| ⚡ **Performance medida** | LCP **abaixo de 0,4 s** no desktop e **≈ 2,1 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
+| ⚡ **Performance medida** | LCP **≈ 0,4 s** no desktop e **≈ 2,1 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
 | ♿ **Acessibilidade auditada** | Zero violações graves no axe-core (WCAG 2.1 AA). Inclui focus trap, skip link, navegação por teclado e `prefers-reduced-motion`. |
 | 📺 **Simulador interativo** | Os apps de streaming orbitam um hub de fibra. Ao escolher um plano, os pulsos de luz aceleram e as estimativas de uso se atualizam. |
 | 📸 **Fotos recortadas com IA** | No CTA final, duas pessoas sem fundo ladeiam a mensagem. Os recortes vêm de um pipeline que combina modelos de segmentação e remove o vazamento de cor nos cabelos. |
-| 🧪 **66 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
+| 🧪 **70 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
 | 🧱 **Arquitetura limpa** | Conteúdo separado da apresentação, design tokens centralizados, hooks reutilizáveis e componentes pequenos com tipagem estrita. |
 | 🤝 **Honestidade de produto** | Toda simulação é rotulada como tal. Nenhum dado pessoal é enviado ou armazenado, e os contatos usam o domínio reservado `.example`. |
 
@@ -127,7 +127,7 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 ### CTA final
 
 <img src=".github/assets/section-cta.png" alt="CTA final em azul com a mensagem centralizada, um homem trabalhando no notebook à esquerda e uma mulher ouvindo música à direita, com chips flutuantes" width="100%" />
-<p align="center"><sub>Composição de campanha: a mensagem segue centralizada e as pessoas, recortadas sem fundo, se apoiam na borda da seção. No mobile, elas formam uma cena em camadas abaixo dos botões.</sub></p>
+<p align="center"><sub>Composição de campanha: a mensagem segue centralizada e as pessoas, recortadas sem fundo, se apoiam na borda da seção. No celular e no tablet, as duas ficam lado a lado no mesmo chão, abaixo dos botões.</sub></p>
 
 ### Experiência mobile
 
@@ -169,7 +169,8 @@ Os tokens (cores, raios, sombras, curvas de easing e keyframes) ficam centraliza
   - estado de carregamento, resultado positivo ou de indisponibilidade e nova consulta;
   - resultado determinístico pelo CEP, com a consulta cancelada via `AbortController` se o componente desmontar.
 - **FAQ em accordion:** um item aberto por vez, setas, `Home` e `End` no teclado, e conteúdo que permanece no DOM (bom para SEO) sem entrar na ordem de foco quando fechado.
-- **CTA final com pessoas:** duas fotos com fundo removido, chips de vidro (um com equalizador animado) e entrada subindo da borda. Usa uma única estrutura de DOM que vira camada absoluta a partir de `xl` e cena em fluxo abaixo disso. As fotos são decorativas (`alt=""`) e não bloqueiam os cliques.
+- **CTA final com pessoas:** duas fotos com fundo removido, chips de vidro (um com equalizador animado) e entrada subindo da borda. Uma única estrutura de DOM vira camada absoluta a partir de `xl`. Abaixo disso, é um flex em fluxo em que cada pessoa ocupa uma fração da largura e a altura segue a proporção da foto: mesmo chão, cabeças na mesma altura e nenhuma altura fixa. As fotos são decorativas (`alt=""`) e não bloqueiam os cliques.
+- **Crédito do estúdio:** o rodapé termina com o selo "Design e desenvolvimento" da ZYNK, que leva ao Instagram em nova aba (`noopener noreferrer`). O texto visível faz parte do nome acessível, e o destino e a nova aba são anunciados aos leitores de tela.
 - **Voltar ao topo:** um anel mostra o progresso de leitura, atualizado direto no DOM, sem re-render.
 - **Redes sociais demonstrativas:** exibem um aviso honesto em vez de levar a perfis inexistentes.
 - **SEO:** HTML semântico, hierarquia de headings, meta description, Open Graph e Twitter Card com imagem 1200×630, além de favicon SVG e apple-touch-icon.
@@ -348,6 +349,18 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 
 </details>
 
+<details>
+<summary><strong>10. A faixa azul de 12px sob as pessoas: <code>overflow: hidden</code> ainda rola</strong></summary>
+
+<br />
+
+- **Sintoma:** no celular, depois de rolar até o CTA, surgia uma faixa azul entre as pessoas e o rodapé. A barra da calça da mulher flutuava e o tênis do homem não tocava o chão.
+- **Diagnóstico:** a medição mostrou que o `Container` subia 12px dentro da seção, enquanto a seção ficava parada e sem padding. Elemento com `overflow: hidden` recorta, mas **continua sendo um container de rolagem programática**. A sombra sob o puff passava 12px da borda, e `scrollIntoView` (navegação por âncora, foco via teclado) rolava a seção internamente.
+- **Solução:** um utilitário `overflow-clip-safe` usa `overflow: clip`, que recorta sem criar container de rolagem, com `overflow: hidden` como fallback para navegadores sem suporte. Ele substituiu os 17 usos de `overflow-hidden`. Uma varredura da página confirmou zero elementos com esse risco, e havia o mesmo problema latente nas seções de Tecnologia (144px) e Benefícios.
+- **Garantia:** dois testes de regressão foram validados reintroduzindo o bug. Ambos falham com `overflow-hidden` ("Recebido: 12px") e passam com a correção.
+
+</details>
+
 ---
 
 ## ✅ Qualidade e testes
@@ -356,7 +369,7 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 | --- | --- | --- |
 | Tipagem | `tsc -b` | ✅ sem erros |
 | Lint (React, hooks, TS, a11y) | oxlint | ✅ 0 avisos |
-| Testes por rodada | Playwright | ✅ **66 passando** (11 unitários, 33 desktop, 22 mobile) |
+| Testes por rodada | Playwright | ✅ **70 passando** (11 unitários, 35 desktop, 24 mobile) |
 | Acessibilidade | axe-core (WCAG 2.1 A/AA) | ✅ 0 violações graves ou críticas |
 | Responsividade | Playwright | ✅ sem scroll horizontal em 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920px |
 | Console | Playwright | ✅ sem erros |
@@ -367,7 +380,9 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 - **Cobertura:** campos obrigatórios, formato do CEP, máscara, carregamento, resultado positivo, indisponibilidade, "sem número" e nova consulta.
 - **FAQ:** um item aberto por vez, setas, `Home`, `End` e `Enter`.
 - **Hero:** a foto do roteador carrega com prioridade, é decorativa, nunca começa transparente e cabe na tela.
-- **CTA final:** os botões funcionam mesmo onde os recortes se sobrepõem à coluna de texto, e as fotos carregam e são decorativas.
+- **CTA final:** os botões funcionam mesmo onde os recortes se sobrepõem à coluna de texto, as fotos carregam, são decorativas e ficam apoiadas no fim da seção mesmo depois de um `scrollIntoView`.
+- **Recortes seguros:** nenhum elemento que recorta decoração pode virar container de rolagem.
+- **Crédito do estúdio:** link externo único, seguro (`window.opener` nulo) e com nome acessível completo.
 - **Simulador:** os 8 apps, as estimativas de cada plano, as setas do teclado nos radios e a sincronização com o plano escolhido nos cards.
 - **Integridade:** links internos apontando para âncoras existentes, carregamento real de todas as imagens (inclusive as *lazy*), conteúdo animado visível após a rolagem, favicon, Open Graph, `prefers-reduced-motion` e skip link.
 
@@ -384,7 +399,7 @@ Medido no build de produção com Playwright (`PerformanceObserver`), no Microso
 
 | Métrica | Desktop | Mobile (4G simulado + CPU 4×) |
 | --- | --- | --- |
-| LCP | **< 0,4 s** | **≈ 2,1 s** |
+| LCP | **≈ 0,4 s** | **≈ 2,1 s** |
 | CLS | 0,0003 | 0,0097 |
 | JS principal (gzip) | 115 kB | 115 kB |
 | JS de animação (gzip, sob demanda) | 19 kB | 19 kB |
@@ -460,10 +475,11 @@ veltrix-fibra/
 └── src/
     ├── assets/
     │   ├── apps/            # Logos dos apps em WebP otimizado
+    │   ├── brand/           # Logo da ZYNK (selo de design e desenvolvimento)
     │   ├── router/          # Foto do roteador recortada (346px e 693px)
     │   └── people/          # Fotos do CTA, recortadas com transparência
     ├── components/
-    │   ├── layout/          # Header, MobileMenu, Footer, Container, BackToTop
+    │   ├── layout/          # Header, MobileMenu, Footer, StudioCredit, Container, BackToTop
     │   ├── sections/        # Hero, Highlights, Plans, Benefits, Technology, Coverage, Testimonials, FAQ, FinalCTA
     │   ├── ui/              # Button, Badge, Modal, Accordion, TextField, SectionHeading, Reveal, Logo…
     │   ├── hero/            # HeroVisual: roteador, fibras SVG e destinos
@@ -497,6 +513,9 @@ veltrix-fibra/
 **Kauã Ferreira**, desenvolvedor Full Stack (React, Next.js, Node.js e TypeScript).
 
 [![GitHub](https://img.shields.io/badge/GitHub-kkaua05-181717?logo=github&logoColor=white)](https://github.com/kkaua05)
+[![Instagram](https://img.shields.io/badge/Instagram-@zynk.solutions-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/zynk.solutions/)
+
+Design e desenvolvimento por **[ZYNK Soluções Digitais](https://www.instagram.com/zynk.solutions/)**.
 
 ---
 
