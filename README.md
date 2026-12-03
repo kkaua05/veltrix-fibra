@@ -10,12 +10,12 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Motion](https://img.shields.io/badge/Motion-14-FFF312?logo=framer&logoColor=black)](https://motion.dev/)
-[![Playwright](https://img.shields.io/badge/testes-52%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
+[![Playwright](https://img.shields.io/badge/testes-60%20passando-2EAD33?logo=playwright&logoColor=white)](#-qualidade-e-testes)
 [![Acessibilidade](https://img.shields.io/badge/axe%20WCAG%202.1%20AA-0%20viola%C3%A7%C3%B5es%20graves-7B2FF7)](#acessibilidade)
 [![License](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](./LICENSE)
 
 > [!NOTE]
-> **VELTRIX FIBRA é uma marca fictícia, criada para portfólio.** Planos, preços, depoimentos e contatos são demonstrativos. A consulta de cobertura é simulada no navegador: nenhum dado é enviado ou armazenado, e nenhuma contratação ou pagamento acontece.
+> **VELTRIX FIBRA é uma marca fictícia, criada para portfólio.** Planos, preços, depoimentos e contatos são demonstrativos. As logos de apps de terceiros aparecem apenas para ilustrar o uso da conexão e pertencem aos seus donos, sem qualquer parceria. A consulta de cobertura é simulada no navegador: nenhum dado é enviado ou armazenado, e nenhuma contratação ou pagamento acontece.
 
 <details>
 <summary><strong>English summary</strong></summary>
@@ -25,10 +25,11 @@
 A premium landing page for a fictional fiber-optic internet provider, built with **React 19, TypeScript, Vite 8, Tailwind CSS 4 and Motion**. Highlights:
 
 - An original SVG art direction in which one fiber splits into many uses, turning the brand slogan into the hero visual.
+- An interactive streaming simulator: the apps people use orbit a fiber hub, and each plan shows how many 4K screens and how fast a download it handles.
 - An honest, fully client-side coverage check with CEP (Brazilian ZIP code) validation, loading and result states.
 - An accessible plan-selection dialog and a keyboard-navigable FAQ.
-- **52 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
-- Measured **LCP of 0.3 s on desktop and 2.0 s on a throttled mobile profile, with CLS ≈ 0**.
+- **60 Playwright tests** (E2E on desktop and mobile, axe accessibility audit, nine responsive breakpoints, unit tests) running in CI.
+- Measured **LCP of ≈ 0.3 s on desktop and ≈ 2.1 s on a throttled mobile profile, with CLS ≈ 0**.
 
 </details>
 
@@ -56,9 +57,10 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 | | |
 | --- | --- |
 | 🎨 **Direção de arte original** | O hero é uma composição em SVG desenhada do zero, sem banco de imagens: um fio de luz entra no roteador e se divide em possibilidades. |
-| ⚡ **Performance medida** | LCP de **0,3 s** no desktop e **2,0 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
+| ⚡ **Performance medida** | LCP de **≈ 0,3 s** no desktop e **≈ 2,1 s** no mobile com 4G e CPU 4× mais lenta simulados. CLS ≈ 0. JS de animação carregado sob demanda. |
 | ♿ **Acessibilidade auditada** | Zero violações graves no axe-core (WCAG 2.1 AA). Inclui focus trap, skip link, navegação por teclado e `prefers-reduced-motion`. |
-| 🧪 **52 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
+| 📺 **Simulador interativo** | Os apps de streaming orbitam um hub de fibra. Ao escolher um plano, os pulsos de luz aceleram e as estimativas de uso se atualizam. |
+| 🧪 **60 testes automatizados** | E2E em desktop e mobile, auditoria de acessibilidade, 9 breakpoints sem scroll horizontal e testes unitários, todos rodando na CI. |
 | 🧱 **Arquitetura limpa** | Conteúdo separado da apresentação, design tokens centralizados, hooks reutilizáveis e componentes pequenos com tipagem estrita. |
 | 🤝 **Honestidade de produto** | Toda simulação é rotulada como tal. Nenhum dado pessoal é enviado ou armazenado, e os contatos usam o domínio reservado `.example`. |
 
@@ -82,6 +84,11 @@ A premium landing page for a fictional fiber-optic internet provider, built with
 
 <img src=".github/assets/section-benefits.png" alt="Seção de benefícios em layout bento com quatro cards e artes decorativas" width="100%" />
 <p align="center"><sub>Layout bento, diferente do trio de planos para evitar monotonia. Cada card tem uma arte que reage ao hover.</sub></p>
+
+### Apps e simulador de streaming
+
+<img src=".github/assets/section-streaming.png" alt="Painel com oito apps de streaming e música orbitando um hub de fibra com a velocidade do plano, ao lado de um simulador com telas em 4K e tempos de download" width="100%" />
+<p align="center"><sub>Uma fibra chega ao hub e se ramifica até cada app. Ao trocar o plano, os pulsos de luz mudam de velocidade e as estimativas se atualizam com animação.</sub></p>
 
 ### Tecnologia
 
@@ -143,6 +150,11 @@ Os tokens (cores, raios, sombras, curvas de easing e keyframes) ficam centraliza
 ## 🚀 Funcionalidades
 
 - **Navegação:** o header nasce transparente sobre o hero e ganha fundo com blur ao rolar. Ele indica a seção ativa e oferece um menu mobile com focus trap, `Esc` e bloqueio de scroll.
+- **Apps e simulador de streaming:**
+  - oito apps em órbita ao redor de um hub de fibra, com tooltip de nome e categoria e logos em WebP com *lazy loading*;
+  - seletor Start/Pro/Ultra com radios nativos (setas do teclado funcionam sem código extra);
+  - estimativas calculadas por funções puras: telas em 4K simultâneas e tempos para baixar um filme e um jogo;
+  - mudanças anunciadas a leitores de tela e botão de escolha sincronizado com o plano escolhido nos cards.
 - **Seleção de plano:** escolher um plano abre um resumo em dialog acessível. A escolha fica em memória e é levada à consulta de cobertura, onde pode ser trocada.
 - **Consulta de cobertura simulada:**
   - máscara `00000-000` e validação de CEP, com rejeição de sequências como `00000-000`;
@@ -189,10 +201,13 @@ flowchart TD
     PSP --> PlanModal
     PSP --> BackToTop
     Main --> Hero & Highlights & Plans & Benefits & Technology & Coverage & Testimonials & FAQ & FinalCTA
-    Data[("src/data<br/>conteúdo tipado")] -.-> Plans & Benefits & Technology & Testimonials & FAQ
+    Benefits --> Showcase["StreamingShowcase<br/>AppOrbit + PlanSimulator"]
+    Data[("src/data<br/>conteúdo tipado")] -.-> Plans & Benefits & Showcase & Technology & Testimonials & FAQ
 ```
 
-- **Conteúdo separado da apresentação:** planos, FAQ, depoimentos, benefícios e camadas do cabo ficam em `src/data`, tipados em `src/types`. Mudar um texto ou preço não exige tocar em componentes.
+- **Conteúdo separado da apresentação:** planos, apps, FAQ, depoimentos, benefícios e camadas do cabo ficam em `src/data`, tipados em `src/types`. Mudar um texto ou preço não exige tocar em componentes.
+- **Regras de negócio puras e testadas:** as estimativas do simulador (`src/utils/streaming.ts`) e a validação de CEP são funções sem dependência de React, cobertas por testes unitários.
+- **Uma ação, um componente:** o botão "Escolher plano" (`ChoosePlanButton`) é o mesmo nos cards e no simulador, então o rótulo, o nome acessível e o comportamento nunca divergem.
 - **Estado mínimo e local:** apenas a seleção de plano é global (contexto). O formulário de cobertura mantém seu próprio estado, e a simulação vive em um hook (`useCoverageCheck`).
 - **Hooks reutilizáveis:** `useScrolled` e `useActiveSection` só re-renderizam quando o valor muda, com scroll em `requestAnimationFrame`. Completam o conjunto `useFocusTrap`, `useLockBodyScroll` e `useCoverageCheck`.
 
@@ -245,7 +260,7 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 - **Problema:** o título do hero, que é o elemento LCP, só era contabilizado no fim da animação de entrada.
 - **Causa:** o título começava com `opacity: 0`, e o navegador só registra o LCP quando o elemento fica visível, o que acontecia apenas ao fim da animação.
 - **Solução:** o título passou a animar somente `transform` e é visível desde a primeira pintura. A orquestração continua nos demais elementos.
-- **Resultado:** LCP de **3,7 s → 2,0 s** no mobile com throttling e de **1,5 s → 0,3 s** no desktop.
+- **Resultado (medido na época da correção):** LCP de **3,7 s → 2,0 s** no mobile com throttling e de **1,5 s → 0,3 s** no desktop.
 
 </details>
 
@@ -289,6 +304,28 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 
 </details>
 
+<details>
+<summary><strong>7. Logos dos apps: de 163 KB para 34 KB e fora do bundle</strong></summary>
+
+<br />
+
+- **Problema:** as oito logos originais (JPEG de até 736px) somavam 163 KB. Depois de convertidas, as três menores que 4 KB passaram a ser embutidas em base64 no JS principal pelo Vite, o que aumentava o bundle em ~10 kB gzip por imagens que estão abaixo da dobra.
+- **Solução:** recorte quadrado e conversão para WebP de 192px (nítido em telas retina para exibição de até 80px), totalizando 34 KB (−79%). O sufixo `?no-inline` nos imports garante arquivos separados com hash, carregados com `loading="lazy"`.
+- **Resultado:** o recurso inteiro custa **+3 kB gzip** no JS.
+
+</details>
+
+<details>
+<summary><strong>8. Conteúdo que não aparecia com rolagem rápida</strong></summary>
+
+<br />
+
+- **Problema:** com saltos sintéticos de 400px a cada 60ms, alguns títulos com animação de entrada continuavam com `opacity: 0`. Os testes não acusavam, porque o Playwright considera visível um elemento transparente. Na prática, isso podia reduzir a cobertura da auditoria de acessibilidade.
+- **Diagnóstico:** roda do mouse, rolagem suave, links do menu e saltos com ritmo humano revelavam tudo. Só a rolagem sintética rápida demais deixava o IntersectionObserver sem callback.
+- **Solução:** os helpers de teste e de captura passaram a rolar em ritmo humano. Um teste de regressão garante que nenhum conteúdo renderizado fica invisível depois de percorrer a página.
+
+</details>
+
 ---
 
 ## ✅ Qualidade e testes
@@ -297,7 +334,7 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 | --- | --- | --- |
 | Tipagem | `tsc -b` | ✅ sem erros |
 | Lint (React, hooks, TS, a11y) | oxlint | ✅ 0 avisos |
-| Testes por rodada | Playwright | ✅ **52 passando** (8 unitários, 27 desktop, 17 mobile) |
+| Testes por rodada | Playwright | ✅ **60 passando** (11 unitários, 30 desktop, 19 mobile) |
 | Acessibilidade | axe-core (WCAG 2.1 A/AA) | ✅ 0 violações graves ou críticas |
 | Responsividade | Playwright | ✅ sem scroll horizontal em 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920px |
 | Console | Playwright | ✅ sem erros |
@@ -307,7 +344,8 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 - **Planos:** seleção, resumo em dialog, focus trap, `Esc` com restauração de foco e passagem do plano para a consulta.
 - **Cobertura:** campos obrigatórios, formato do CEP, máscara, carregamento, resultado positivo, indisponibilidade, "sem número" e nova consulta.
 - **FAQ:** um item aberto por vez, setas, `Home`, `End` e `Enter`.
-- **Integridade:** links internos apontando para âncoras existentes, imagens, favicon, Open Graph, `prefers-reduced-motion` e skip link.
+- **Simulador:** os 8 apps, as estimativas de cada plano, as setas do teclado nos radios e a sincronização com o plano escolhido nos cards.
+- **Integridade:** links internos apontando para âncoras existentes, carregamento real de todas as imagens (inclusive as *lazy*), conteúdo animado visível após a rolagem, favicon, Open Graph, `prefers-reduced-motion` e skip link.
 
 ### Acessibilidade
 
@@ -318,16 +356,17 @@ Problemas reais encontrados pelos testes e pela auditoria visual, e como foram r
 
 ### Performance
 
-Medido no build de produção com Playwright (`PerformanceObserver`), no Microsoft Edge:
+Medido no build de produção com Playwright (`PerformanceObserver`), no Microsoft Edge (média de duas medições):
 
 | Métrica | Desktop | Mobile (4G simulado + CPU 4×) |
 | --- | --- | --- |
-| LCP | **0,3 s** | **2,0 s** |
+| LCP | **≈ 0,3 s** | **≈ 2,1 s** |
 | CLS | 0,0003 | 0,0097 |
-| JS principal (gzip) | 111 kB | 111 kB |
+| JS principal (gzip) | 114 kB | 114 kB |
 | JS de animação (gzip, sob demanda) | 19 kB | 19 kB |
+| Logos dos apps (8 × WebP, *lazy*) | 34 kB | 34 kB |
 
-As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). Todas as ilustrações são SVG inline, sem imagens rasterizadas na página.
+As fontes usam *subsetting* via `unicode-range` (o navegador baixa apenas o subconjunto latino). As ilustrações são SVG inline, e as únicas imagens rasterizadas são as logos dos apps, abaixo da dobra e com *lazy loading*.
 
 ---
 
@@ -385,6 +424,7 @@ veltrix-fibra/
 │   └── workflows/ci.yml     # Lint, typecheck, build e testes
 ├── e2e/
 │   ├── landing.spec.ts      # E2E, acessibilidade e responsividade
+│   ├── streaming.unit.spec.ts
 │   └── validators.unit.spec.ts
 ├── public/                  # favicon, og-image, apple-touch-icon
 ├── scripts/
@@ -392,6 +432,7 @@ veltrix-fibra/
 │   ├── generate-social-assets.ts
 │   └── shared.ts
 └── src/
+    ├── assets/apps/         # Logos dos apps em WebP otimizado
     ├── components/
     │   ├── layout/          # Header, MobileMenu, Footer, Container, BackToTop
     │   ├── sections/        # Hero, Highlights, Plans, Benefits, Technology, Coverage, Testimonials, FAQ, FinalCTA
@@ -399,14 +440,15 @@ veltrix-fibra/
     │   ├── hero/            # HeroVisual: composição SVG do hero
     │   ├── plans/           # PlanCard, PlanModal
     │   ├── benefits/        # BenefitArt: artes que reagem ao hover
+    │   ├── streaming/       # StreamingShowcase, AppOrbit, PlanSimulator
     │   ├── technology/      # FiberCable: ilustração do cabo
     │   └── coverage/        # CoverageCard, CoverageForm, CoverageResultView
     ├── context/             # Seleção de plano e toasts
-    ├── data/                # Conteúdo tipado (planos, FAQ, depoimentos…)
+    ├── data/                # Conteúdo tipado (planos, apps, FAQ, depoimentos…)
     ├── hooks/               # useScrolled, useActiveSection, useFocusTrap, useLockBodyScroll, useCoverageCheck
     ├── styles/index.css     # Design tokens (Tailwind 4 @theme) e base
     ├── types/               # Tipos compartilhados
-    └── utils/               # Validadores, preços, simulação de cobertura, DOM
+    └── utils/               # Validadores, preços, estimativas de streaming, simulação de cobertura, DOM
 ```
 
 ---
@@ -432,4 +474,4 @@ veltrix-fibra/
 
 Distribuído sob a licença MIT. Veja [LICENSE](./LICENSE).
 
-<sub>VELTRIX FIBRA é uma marca fictícia. Nenhuma informação deste projeto corresponde a uma empresa, oferta ou pessoa real.</sub>
+<sub>VELTRIX FIBRA é uma marca fictícia. Nenhuma informação deste projeto corresponde a uma empresa, oferta ou pessoa real. Netflix, Disney+, HBO Max, Prime Video, Globoplay, Paramount+, Spotify e Deezer são marcas de seus respectivos proprietários e aparecem apenas como ilustração.</sub>

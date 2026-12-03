@@ -32,12 +32,15 @@ async function openPage(browser: Browser, baseUrl: string, viewport: typeof DESK
   return page
 }
 
-/** Scrolls through the page so every reveal-on-scroll element becomes visible. */
+/**
+ * Scrolls through the page at a human pace so every reveal-on-scroll element is
+ * shown before capturing (much faster jumps can outrun IntersectionObserver).
+ */
 async function revealAll(page: Page) {
   const height = await page.evaluate(() => document.documentElement.scrollHeight)
-  for (let y = 0; y <= height; y += 400) {
+  for (let y = 0; y <= height; y += 300) {
     await page.evaluate((top) => window.scrollTo(0, top), y)
-    await page.waitForTimeout(60)
+    await page.waitForTimeout(150)
   }
   await page.waitForTimeout(1000)
 }
@@ -46,14 +49,29 @@ async function revealAll(page: Page) {
  * Full-page capture clipped to the element's absolute box. More predictable than
  * element screenshots, which can include stray viewport areas next to fixed layers.
  */
-async function shootElement(locator: Locator, name: string, padding = 0) {
-  const page = locator.page()
-  await locator.scrollIntoViewIfNeeded()
-  await page.waitForTimeout(400)
-  const box = await locator.evaluate((element) => {
+interface ShootOptions {
+  /** Extra area around the element. */
+  padding?: number
+  /** Ends the capture at this element's bottom (plus `endPadding`) instead of the element's own bottom. */
+  endAt?: Locator
+  endPadding?: number
+}
+
+const absoluteBox = (locator: Locator) =>
+  locator.evaluate((element) => {
     const rect = element.getBoundingClientRect()
     return { x: rect.left + window.scrollX, y: rect.top + window.scrollY, width: rect.width, height: rect.height }
   })
+
+async function shootElement(locator: Locator, name: string, { padding = 0, endAt, endPadding = 0 }: ShootOptions = {}) {
+  const page = locator.page()
+  await locator.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
+  const box = await absoluteBox(locator)
+  if (endAt) {
+    const end = await absoluteBox(endAt)
+    box.height = end.y + end.height + endPadding - box.y
+  }
   const clip = { x: box.x - padding, y: box.y - padding, width: box.width + padding * 2, height: box.height + padding * 2 }
   await page.screenshot({ path: out(name), fullPage: true, clip, style: HIDE_HEADER, animations: 'disabled' })
   log(name)
@@ -76,15 +94,19 @@ async function captureDesktop(browser: Browser, baseUrl: string): Promise<Buffer
   await revealAll(page)
   const sections: Array<[string, string]> = [
     ['#planos', 'section-plans.png'],
-    ['#beneficios', 'section-benefits.png'],
     ['#tecnologia', 'section-technology.png'],
     ['#depoimentos', 'section-testimonials.png'],
     ['#faq', 'section-faq.png'],
   ]
   for (const [selector, name] of sections) await shootElement(page.locator(selector), name)
 
+  // Benefits: the bento (heading to grid, keeping the section's own spacing) and the apps showcase.
+  const benefits = page.locator('#beneficios')
+  await shootElement(benefits, 'section-benefits.png', { endAt: benefits.locator('ul').first(), endPadding: 18 })
+  await shootElement(page.locator('article[aria-labelledby="streaming-title"]'), 'section-streaming.png', { padding: 18 })
+
   // Plan summary dialog, cropped around the dialog with some backdrop.
-  await page.getByRole('button', { name: 'Escolher Pro', exact: true }).click()
+  await page.locator('#planos').getByRole('button', { name: 'Escolher Pro', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.waitFor()
   await page.waitForTimeout(700)
@@ -104,7 +126,7 @@ async function captureDesktop(browser: Browser, baseUrl: string): Promise<Buffer
 
   await coverage.getByRole('button', { name: 'Consultar disponibilidade' }).click()
   await page.waitForTimeout(400)
-  await shootElement(coverageCard, 'state-coverage-validation.png', 40)
+  await shootElement(coverageCard, 'state-coverage-validation.png', { padding: 40 })
 
   await submitCoverage(page)
   await shootElement(coverage, 'section-coverage.png')
@@ -131,13 +153,21 @@ async function captureMobile(browser: Browser, baseUrl: string) {
   await page.waitForTimeout(900)
   const plans = await page.screenshot()
 
+  // Apps showcase: title, orbit and plan selector in one screen (below the fixed header).
+  await page.evaluate(() => {
+    const title = document.getElementById('streaming-title')
+    if (title) window.scrollTo(0, title.getBoundingClientRect().top + window.scrollY - 96)
+  })
+  await page.waitForTimeout(1400)
+  const apps = await page.screenshot()
+
   await submitCoverage(page)
   await page.locator('#cobertura .rounded-panel').evaluate((card) => card.scrollIntoView({ block: 'center' }))
   await page.waitForTimeout(700)
   const coverage = await page.screenshot()
 
   await page.close()
-  return { hero, menu, plans, coverage }
+  return { hero, menu, plans, apps, coverage }
 }
 
 const BASE_STYLE = `
@@ -198,15 +228,16 @@ function mobileGalleryHtml(shots: Awaited<ReturnType<typeof captureMobile>>): st
     { image: shots.hero, title: 'Hero', caption: 'Primeira dobra no celular' },
     { image: shots.menu, title: 'Menu', caption: 'Navegação em tela cheia' },
     { image: shots.plans, title: 'Planos', caption: 'Cards empilhados' },
+    { image: shots.apps, title: 'Apps', caption: 'Simulador por plano' },
     { image: shots.coverage, title: 'Cobertura', caption: 'Resultado simulado' },
   ]
   return `<!doctype html><html><head><style>
     ${BASE_STYLE}
-    body { width: 1600px; height: 900px; display: flex; align-items: center; justify-content: center; gap: 56px;
+    body { width: 1600px; height: 900px; display: flex; align-items: center; justify-content: center; gap: 40px;
       background: radial-gradient(70% 80% at 50% 0%, #0131CD 0%, rgba(1,49,205,0) 65%), #061A57; }
     .grid { mask-image: linear-gradient(to bottom, #000, transparent 85%); }
     .item { position: relative; display: flex; flex-direction: column; align-items: center; }
-    .phone { width: 300px; }
+    .phone { width: 262px; }
     .title { margin-top: 26px; font-family: 'Sora'; font-size: 20px; font-weight: 600; }
     .caption { margin-top: 6px; font-size: 15px; color: rgba(255,255,255,.6); }
   </style></head><body>
