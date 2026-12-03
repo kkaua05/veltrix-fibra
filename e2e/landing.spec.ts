@@ -474,6 +474,37 @@ test.describe('Hero', () => {
     expect(box.left).toBeGreaterThanOrEqual(0)
     expect(box.right).toBeLessThanOrEqual(page.viewportSize()!.width)
   })
+
+  test('no celular a ilustração ocupa a coluna e fica centralizada', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'enquadramento exclusivo de telas pequenas')
+    await page.goto('/')
+    const measure = () => page.locator('#inicio img').evaluate((router) => {
+      const visual = router.closest('[aria-hidden="true"]')!
+      const column = visual.parentElement!
+      const padding = parseFloat(getComputedStyle(column).paddingLeft)
+      const columnBox = column.getBoundingClientRect()
+      const icons = [...visual.querySelectorAll('span.rounded-full.border')].map((icon) => icon.getBoundingClientRect())
+      const routerBox = router.getBoundingClientRect()
+      return {
+        vw: window.innerWidth,
+        router: routerBox.width,
+        leftGap: routerBox.left - (columnBox.left + padding),
+        rightGap: columnBox.right - padding - Math.max(...icons.map((icon) => icon.right)),
+        icons: icons.length,
+      }
+    })
+    // The destination icons slide in from the left: measure once they have settled.
+    await expect
+      .poll(async () => {
+        const { leftGap, rightGap } = await measure()
+        return Math.abs(leftGap - rightGap)
+      })
+      .toBeLessThanOrEqual(2)
+    const frame = await measure()
+    expect(frame.icons).toBe(5)
+    expect(frame.router).toBeGreaterThanOrEqual(frame.vw * 0.7)
+    expect(frame.rightGap).toBeGreaterThanOrEqual(-1)
+  })
 })
 
 test.describe('CTA final', () => {

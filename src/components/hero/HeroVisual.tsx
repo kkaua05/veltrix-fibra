@@ -1,4 +1,5 @@
 import { m } from 'motion/react'
+import type { CSSProperties } from 'react'
 import { BriefcaseBusiness, Gamepad2, Gauge, House, Tv, Video, type LucideIcon } from 'lucide-react'
 import router346 from '../../assets/router/router-346.webp?no-inline'
 import router693 from '../../assets/router/router-693.webp'
@@ -65,11 +66,28 @@ const strandPath = (y: number) =>
 // Ends just inside the router's front corner, so the fiber plugs in from below.
 const INCOMING_PATH = `M-60 548 C 90 548, ${BASE.x} 540, ${BASE.x} ${BASE.y - 14}`
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
+
+/**
+ * Below `sm` the labels are hidden, so the drawing ends at the node icons
+ * (STRAND_END_X + 2rem) and the last quarter of the box would sit empty, pushing
+ * the scene to the left. There the box grows until router + icons span the
+ * column (capped at the 36rem used from `sm`) and is centered by that content,
+ * not by its own edges. Percentages in width and margin both resolve against
+ * the grid column, so the math holds at any phone width.
+ */
+const MOBILE_FIT: CSSProperties & Record<`--${string}`, number> = { '--content-ratio': STRAND_END_X / VIEW_W }
+const MOBILE_FIT_CLASSES =
+  'max-sm:-mt-6 max-sm:max-w-none max-sm:[--fit-w:min(calc((100%-2rem)/var(--content-ratio)),36rem)] max-sm:w-(--fit-w) max-sm:ml-[calc((100%-var(--content-ratio)*var(--fit-w)-2rem)/2)]'
+
 const pct = (value: number, total: number) => `${(value / total) * 100}%`
 
 export function HeroVisual() {
   return (
-    <div className="relative mx-auto aspect-[640/560] w-full max-w-[36rem] lg:max-w-none" aria-hidden="true">
+    <div
+      className={`relative mx-auto aspect-[640/560] w-full max-w-[36rem] lg:max-w-none ${MOBILE_FIT_CLASSES}`}
+      style={MOBILE_FIT}
+      aria-hidden="true"
+    >
       <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="absolute inset-0 h-full w-full overflow-visible" fill="none">
         <defs>
           <radialGradient id="hero-glow" cx="0.5" cy="0.5" r="0.5">
@@ -212,7 +230,7 @@ export function HeroVisual() {
         <img
           src={router693}
           srcSet={`${router346} 346w, ${router693} 693w`}
-          sizes="(min-width: 64rem) 27rem, 67vw"
+          sizes="(min-width: 64rem) 27rem, (min-width: 30rem) 24.25rem, calc(92vw - 3.25rem)"
           width={693}
           height={484}
           alt=""
@@ -251,9 +269,10 @@ export function HeroVisual() {
         )
       })}
 
-      {/* Floating speed chip: low enough that its float (-10px) never reaches the last node */}
+      {/* Floating speed chip: low enough that its float (-10px) never reaches the last node,
+          and a bit further left on phones so its fixed width still fits a 320px screen */}
       <m.div
-        className="absolute top-[92%] left-[43%] sm:top-[88%] xl:top-[87%]"
+        className="absolute top-[92%] left-[40%] sm:top-[88%] sm:left-[43%] xl:top-[87%]"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.9 }}
