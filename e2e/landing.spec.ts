@@ -366,6 +366,13 @@ test.describe('FAQ', () => {
     await expect(await panelOf(second)).toBeVisible()
     await expect(await panelOf(first)).toBeHidden()
 
+    // Closed answers must take no space at all (not just be invisible).
+    const closedHeights = await page.locator('#faq [aria-expanded="false"]').evaluateAll((buttons) =>
+      buttons.map((button) => document.getElementById(button.getAttribute('aria-controls') ?? '')!.getBoundingClientRect().height),
+    )
+    expect(closedHeights.length).toBe(5)
+    expect(Math.max(...closedHeights)).toBeLessThanOrEqual(1)
+
     await second.focus()
     await page.keyboard.press('ArrowDown')
     await expect(page.getByRole('button', { name: 'Posso utilizar vários dispositivos?' })).toBeFocused()

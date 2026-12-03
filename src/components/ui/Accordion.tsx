@@ -80,7 +80,12 @@ export function Accordion({ items, defaultOpenId = null }: AccordionProps) {
                 isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
               )}
             >
-              <div className="overflow-clip-safe">
+              {/*
+                min-h-0 is what lets the 0fr row collapse: a grid item's automatic minimum
+                height is its content unless it is a scroll container. overflow: clip is not
+                one (on purpose), so the minimum has to be reset explicitly.
+              */}
+              <div className="min-h-0 overflow-clip-safe">
                 <div className="max-w-2xl pr-12 pb-7">
                   <p className="leading-relaxed text-slate">{item.answer}</p>
                   {item.link && (
