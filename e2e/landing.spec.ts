@@ -12,14 +12,33 @@ function collectErrors(page: Page): string[] {
   return errors
 }
 
-/** Scrolls through the page so every reveal-on-scroll element becomes visible. */
+/**
+ * Scrolls through the page at a human pace so every reveal-on-scroll element
+ * becomes visible. Much faster synthetic jumps can outrun IntersectionObserver.
+ */
 async function revealAll(page: Page) {
   const height = await page.evaluate(() => document.documentElement.scrollHeight)
-  for (let y = 0; y <= height; y += 400) {
+  for (let y = 0; y <= height; y += 300) {
     await page.evaluate((top) => window.scrollTo(0, top), y)
-    await page.waitForTimeout(60)
+    await page.waitForTimeout(120)
   }
   await page.waitForTimeout(1200)
+}
+
+/**
+ * Rendered HTML elements still hidden by an entrance animation. Decorative SVG and
+ * elements not in the layout (e.g. `hidden lg:block` on mobile) are ignored.
+ */
+function countHiddenRevealContent(page: Page): Promise<number> {
+  return page.evaluate(
+    () =>
+      Array.from(document.querySelectorAll<HTMLElement>('main [style*="opacity"]')).filter(
+        (element) =>
+          !element.closest('svg') &&
+          element.getClientRects().length > 0 &&
+          getComputedStyle(element).opacity === '0',
+      ).length,
+  )
 }
 
 type LoadingWatchWindow = Window & { __sawLoading?: boolean }
@@ -103,6 +122,13 @@ test.describe('Acessibilidade', () => {
     const skip = page.getByRole('link', { name: 'Pular para o conteúdo' })
     await expect(skip).toBeFocused()
     await expect(skip).toBeInViewport()
+  })
+
+  test('todo conteúdo com animação de entrada fica visível ao rolar a página', async ({ page }) => {
+    test.slow()
+    await page.goto('/')
+    await revealAll(page)
+    expect(await countHiddenRevealContent(page)).toBe(0)
   })
 
   test('respeita prefers-reduced-motion', async ({ page }) => {
