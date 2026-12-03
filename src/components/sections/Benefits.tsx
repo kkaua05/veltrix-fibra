@@ -2,6 +2,7 @@ import { BENEFITS, type Benefit } from '../../data/benefits'
 import { cn } from '../../utils/dom'
 import { BenefitArt } from '../benefits/BenefitArt'
 import { Container } from '../layout/Container'
+import { StreamingShowcase } from '../streaming/StreamingShowcase'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -77,6 +78,8 @@ export function Benefits() {
             )
           })}
         </ul>
+
+        <StreamingShowcase />
       </Container>
     </section>
   )

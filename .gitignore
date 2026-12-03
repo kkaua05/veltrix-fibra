@@ -28,3 +28,6 @@ dist-ssr
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Original app logos (unused): the site ships optimized copies from src/assets/apps
+public/*.jfif

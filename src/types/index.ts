@@ -42,6 +42,14 @@ export interface Testimonial {
   context: string
 }
 
+export interface StreamingApp {
+  id: string
+  name: string
+  category: string
+  /** URL of the optimized logo, resolved by Vite. */
+  logo: string
+}
+
 export type CoverageStatus = 'available' | 'unavailable'
 
 export interface CoverageResult {

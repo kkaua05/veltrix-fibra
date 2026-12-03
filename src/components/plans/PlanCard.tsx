@@ -5,7 +5,7 @@ import type { Plan } from '../../types'
 import { cn } from '../../utils/dom'
 import { formatPrice, splitPrice } from '../../utils/format'
 import { Badge } from '../ui/Badge'
-import { Button } from '../ui/Button'
+import { ChoosePlanButton } from './ChoosePlanButton'
 
 interface PlanCardProps {
   plan: Plan
@@ -119,22 +119,15 @@ export function PlanCard({ plan, selected, onChoose }: PlanCardProps) {
         </p>
         <p className="sr-only">{formatPrice(priceCents)} por mês</p>
 
-        <Button
-          onClick={onChoose}
+        <ChoosePlanButton
+          planName={name}
+          selected={selected}
+          onChoose={onChoose}
           size="lg"
           fullWidth
           variant={featured ? 'primary' : 'outline-brand'}
-          icon={selected ? Check : undefined}
           className="mt-6 md:min-h-12 md:text-[0.9375rem] xl:min-h-14 xl:text-base"
-        >
-          {selected ? (
-            <>
-              Plano escolhido<span className="sr-only"> ({name}), ver resumo</span>
-            </>
-          ) : (
-            `Escolher ${name}`
-          )}
-        </Button>
+        />
       </div>
     </article>
   )

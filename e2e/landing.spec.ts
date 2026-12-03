@@ -92,12 +92,21 @@ test.describe('Carregamento e SEO', () => {
     }
   })
 
-  test('não há imagens quebradas', async ({ page }) => {
+  test('todas as imagens carregam, inclusive as lazy', async ({ page }) => {
     await page.goto('/')
-    const broken = await page
-      .locator('img')
-      .evaluateAll((images) => images.filter((image) => !(image as HTMLImageElement).naturalWidth).length)
-    expect(broken).toBe(0)
+    const images = page.locator('img')
+    const count = await images.count()
+    expect(count).toBeGreaterThanOrEqual(8)
+    for (let index = 0; index < count; index++) {
+      const image = images.nth(index)
+      // Lazy images only start loading near the viewport.
+      await image.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0), {
+          message: `imagem ${await image.getAttribute('alt')} deve carregar`,
+        })
+        .toBe(true)
+    }
   })
 })
 
@@ -215,7 +224,8 @@ test.describe('Navegação', () => {
 test.describe('Planos', () => {
   test('escolher um plano abre o resumo, mantém a seleção e leva à cobertura', async ({ page }) => {
     await page.goto('/#planos')
-    await page.getByRole('button', { name: 'Escolher Pro' }).click()
+    const plans = page.locator('#planos')
+    await plans.getByRole('button', { name: 'Escolher Pro' }).click()
 
     const dialog = page.getByRole('dialog', { name: /Plano Pro/ })
     await expect(dialog).toBeVisible()
@@ -228,7 +238,7 @@ test.describe('Planos', () => {
 
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
-    const chosen = page.getByRole('button', { name: /^Plano escolhido \(Pro\), ver resumo$/ })
+    const chosen = plans.getByRole('button', { name: /^Plano escolhido \(Pro\), ver resumo$/ })
     await expect(chosen).toBeFocused()
 
     await chosen.click()
@@ -240,12 +250,13 @@ test.describe('Planos', () => {
 
   test('trocar de plano atualiza a seleção', async ({ page }) => {
     await page.goto('/#planos')
-    await page.getByRole('button', { name: 'Escolher Start', exact: true }).click()
+    const plans = page.locator('#planos')
+    await plans.getByRole('button', { name: 'Escolher Start', exact: true }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Ver outros planos' }).click()
-    await page.getByRole('button', { name: 'Escolher Ultra' }).click()
+    await plans.getByRole('button', { name: 'Escolher Ultra' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click()
-    await expect(page.getByRole('button', { name: /^Plano escolhido \(Ultra\), ver resumo$/ })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Escolher Start', exact: true })).toBeVisible()
+    await expect(plans.getByRole('button', { name: /^Plano escolhido \(Ultra\), ver resumo$/ })).toBeVisible()
+    await expect(plans.getByRole('button', { name: 'Escolher Start', exact: true })).toBeVisible()
   })
 })
 
@@ -334,6 +345,64 @@ test.describe('FAQ', () => {
     await page.keyboard.press('Enter')
     await expect(first).toHaveAttribute('aria-expanded', 'true')
     await expect(second).toHaveAttribute('aria-expanded', 'false')
+  })
+})
+
+test.describe('Apps e simulador de streaming', () => {
+  const EXPECTED = {
+    Start: ['até 12', '2 min', '22 min'],
+    Pro: ['até 24', '53 s', '11 min'],
+    Ultra: ['até 36', '36 s', '7 min'],
+  } as const
+
+  test('mostra os apps e atualiza as estimativas ao trocar de plano', async ({ page }) => {
+    await page.goto('/#beneficios')
+    const showcase = page.locator('article[aria-labelledby="streaming-title"]')
+    const apps = showcase.getByRole('list', { name: 'Apps de streaming e música' }).getByRole('img')
+    await expect(apps).toHaveCount(8)
+    await expect(showcase.getByRole('img', { name: 'Netflix' })).toBeVisible()
+
+    const metrics = showcase.locator('dl')
+    // Pro is simulated by default while no plan has been chosen.
+    await expect(showcase.getByRole('radio', { name: 'Pro 600' })).toBeChecked()
+    for (const value of EXPECTED.Pro) await expect(metrics).toContainText(value)
+
+    for (const name of ['Start', 'Ultra'] as const) {
+      await showcase.locator('label').filter({ hasText: name }).click()
+      await expect(showcase.getByRole('radio', { name: new RegExp(`^${name}`) })).toBeChecked()
+      for (const value of EXPECTED[name]) await expect(metrics).toContainText(value)
+      await expect(showcase.locator('output')).toContainText(`Plano ${name}`)
+    }
+    await expect(showcase).toContainText('não tem parceria com esses serviços')
+  })
+
+  test('radios funcionam com as setas do teclado', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'teclado físico')
+    await page.goto('/#beneficios')
+    const showcase = page.locator('article[aria-labelledby="streaming-title"]')
+    await showcase.getByRole('radio', { name: 'Pro 600' }).focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(showcase.getByRole('radio', { name: 'Ultra 900' })).toBeChecked()
+    await expect(showcase.locator('dl')).toContainText('até 36')
+  })
+
+  test('escolher no simulador abre o resumo e sincroniza com os cards', async ({ page }) => {
+    await page.goto('/#beneficios')
+    const showcase = page.locator('article[aria-labelledby="streaming-title"]')
+    await showcase.locator('label').filter({ hasText: 'Ultra' }).click()
+    await showcase.getByRole('button', { name: 'Escolher Ultra' }).click()
+
+    const dialog = page.getByRole('dialog', { name: /Plano Ultra/ })
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(showcase.getByRole('button', { name: /^Plano escolhido \(Ultra\)/ })).toBeVisible()
+    await expect(page.locator('#planos').getByRole('button', { name: /^Plano escolhido \(Ultra\)/ })).toHaveCount(1)
+
+    // Choosing elsewhere moves the simulator to that plan.
+    await page.locator('#planos').getByRole('button', { name: 'Escolher Start', exact: true }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click()
+    await expect(showcase.getByRole('radio', { name: 'Start 300' })).toBeChecked()
+    await expect(showcase.locator('dl')).toContainText('até 12')
   })
 })
 
