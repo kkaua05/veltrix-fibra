@@ -464,6 +464,19 @@ test.describe('CTA final', () => {
     }
     await expect(cta.locator('[aria-hidden="true"]:has(img)')).toHaveCount(1)
 
+    // Both people rest on the section's bottom edge, even after scrollIntoView. An
+    // overflow-hidden section used to scroll internally and lift them by 12px.
+    await people.first().evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await expect
+      .poll(() =>
+        cta.evaluate((section) => {
+          const floor = section.getBoundingClientRect().bottom
+          return Math.max(...[...section.querySelectorAll('img')].map((img) => Math.abs(floor - img.getBoundingClientRect().bottom)))
+        }),
+      )
+      .toBeLessThanOrEqual(1)
+    expect(await cta.evaluate((section) => section.scrollTop)).toBe(0)
+
     // Clicks reach the buttons even where the cut-outs overlap the text column.
     await cta.getByRole('link', { name: 'Escolher meu plano' }).click()
     await expect(page.getByRole('heading', { name: 'Encontre a velocidade ideal para você.' })).toBeInViewport()

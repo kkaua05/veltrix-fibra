@@ -7,8 +7,9 @@ import { cn } from '../../utils/dom'
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
 const CHIP_VISIBILITY = {
+  // On phones the scene is narrow: the people tell the story without labels.
   sm: 'hidden sm:block',
-  // Below xl the two people sit close together and both chips would collide.
+  // Below xl the two people sit side by side and both chips would collide.
   xl: 'hidden xl:block',
 } as const
 
@@ -78,7 +79,7 @@ interface CutoutProps {
 function Cutout({ scene, className, imageClassName, glowClassName, delay, children }: CutoutProps) {
   return (
     <m.div
-      className={cn('absolute bottom-0', className)}
+      className={className}
       initial={{ opacity: 0, y: 56 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
@@ -107,10 +108,15 @@ function Cutout({ scene, className, imageClassName, glowClassName, delay, childr
 
 /**
  * Two people enjoying the connection, framing the final message.
- * Below xl they form a scene under the buttons: the woman in front at the edge,
- * the smaller man slightly raised behind her, so scale and layering agree;
- * from xl the same nodes become a layer behind the centered message, one person
- * in each bottom corner. Purely decorative: hidden from assistive technology.
+ *
+ * Below xl: an in-flow duo under the buttons. Each person takes a share of the
+ * width and their height follows the photo's own ratio, so both share the same
+ * floor line, heads end up at similar heights and the scene is exactly as tall
+ * as its tallest photo (no fixed heights, no empty band). The man sits in front;
+ * only the tip of his sneaker meets her sleeve, like a group photo.
+ *
+ * From xl: the same nodes become an absolute layer behind the centered message,
+ * one person in each bottom corner. Purely decorative: hidden from assistive tech.
  */
 export function PeopleStage() {
   const { homeOffice, music } = LIFESTYLE_SCENES
@@ -118,14 +124,14 @@ export function PeopleStage() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative mt-14 h-[17rem] xs:h-[21rem] sm:h-[26rem] md:h-[30rem] lg:h-[32rem] xl:absolute xl:inset-0 xl:mt-0 xl:h-auto"
+      className="pointer-events-none relative -mx-4 mt-12 flex items-end justify-between xs:-mx-6 sm:mx-auto sm:max-w-[44rem] xl:absolute xl:inset-0 xl:mt-0 xl:block xl:max-w-none"
     >
       {/* Right edge: up to 3rem past the container, but never past the viewport (keeps the phone visible). */}
       <Cutout
         scene={music}
         delay={0.1}
-        className="right-[-4%] z-10 h-[90%] xs:right-[-2%] xs:h-full xl:right-[max(-3rem,calc((78rem-100vw)/2+0.5rem))] xl:h-[26rem] min-[90rem]:h-[28rem]"
-        imageClassName="h-full w-auto"
+        className="relative order-2 w-[48%] shrink-0 xl:absolute xl:right-[max(-3rem,calc((78rem-100vw)/2+0.5rem))] xl:bottom-0 xl:z-10 xl:h-[26rem] xl:w-auto min-[90rem]:h-[28rem]"
+        imageClassName="h-auto w-full xl:h-full xl:w-auto"
         glowClassName="inset-[-8%_-14%_-4%_-14%]"
       >
         <SceneChip
@@ -140,7 +146,7 @@ export function PeopleStage() {
       <Cutout
         scene={homeOffice}
         delay={0.25}
-        className="bottom-[7%] left-[-3%] w-[60%] sm:w-[50%] lg:max-w-[28rem] xl:bottom-0 xl:left-[-1rem] xl:w-[27rem] xl:max-w-none min-[90rem]:w-[30rem]"
+        className="relative z-10 order-1 -mr-[8%] w-[60%] shrink-0 xl:absolute xl:bottom-0 xl:left-[-1rem] xl:z-auto xl:mr-0 xl:w-[27rem] min-[90rem]:w-[30rem]"
         imageClassName="h-auto w-full"
         glowClassName="inset-[-30%_-10%_-6%_-10%]"
       >
