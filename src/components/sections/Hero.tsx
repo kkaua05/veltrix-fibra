@@ -44,7 +44,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-b from-transparent to-brand-900" />
       </div>
 
-      <Container className="grid grid-cols-1 items-center gap-8 pt-28 pb-10 sm:pt-32 lg:min-h-[min(100svh,58rem)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-4 lg:pt-32 lg:pb-12">
+      <Container className="grid grid-cols-1 items-center gap-8 pt-28 pb-10 sm:pt-32 lg:min-h-[min(100svh,58rem)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-12 xl:gap-4 lg:pt-32 lg:pb-12">
         <m.div variants={sequence} initial="hidden" animate="show" className="max-w-2xl">
           <m.div variants={rise}>
             <Badge dot>INTERNET 100% FIBRA ÓPTICA</Badge>

@@ -406,6 +406,29 @@ test.describe('Apps e simulador de streaming', () => {
   })
 })
 
+test.describe('Hero', () => {
+  test('foto do roteador carrega com prioridade, é decorativa e cabe na tela', async ({ page }) => {
+    await page.goto('/')
+    const router = page.locator('#inicio img')
+    await expect(router).toHaveCount(1)
+    await expect(router).toHaveAttribute('alt', '')
+    await expect(router).toHaveAttribute('fetchpriority', 'high')
+    await expect(router).toHaveAttribute('srcset', /346w.*693w/)
+    await expect
+      .poll(() => router.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0))
+      .toBe(true)
+
+    // Never starts transparent (keeps LCP on the first paint) and stays inside the viewport.
+    const box = await router.evaluate((element) => {
+      const rect = element.getBoundingClientRect()
+      return { left: rect.left, right: rect.right, opacity: getComputedStyle(element.parentElement!).opacity }
+    })
+    expect(box.opacity).toBe('1')
+    expect(box.left).toBeGreaterThanOrEqual(0)
+    expect(box.right).toBeLessThanOrEqual(page.viewportSize()!.width)
+  })
+})
+
 test.describe('CTA final', () => {
   test('pessoas decorativas carregam e não bloqueiam os botões', async ({ page }) => {
     await page.goto('/')

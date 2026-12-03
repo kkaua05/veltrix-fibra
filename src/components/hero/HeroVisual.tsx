@@ -1,17 +1,49 @@
 import { m } from 'motion/react'
 import { BriefcaseBusiness, Gamepad2, Gauge, House, Tv, Video, type LucideIcon } from 'lucide-react'
+import router346 from '../../assets/router/router-346.webp?no-inline'
+import router693 from '../../assets/router/router-693.webp'
 
 /**
  * "Uma conexão. Infinitas possibilidades." drawn literally: a single lime
- * fiber enters the router and splits into strands that reach everyday uses.
- * Coordinates live in a 640×560 viewBox; HTML nodes are positioned in % of
- * the same box so text and icons stay crisp at every size.
+ * fiber reaches the router and splits into strands that reach everyday uses.
+ * Coordinates live in a 640×560 viewBox; the router photo and the HTML nodes
+ * are positioned in % of the same box, so everything stays aligned and crisp.
  */
 
 const VIEW_W = 640
 const VIEW_H = 560
-const SPLIT = { x: 306, y: 262 }
 const STRAND_END_X = 468
+
+/** Router photo (transparent cut-out, 693×484) placed in viewBox units. */
+const ROUTER = { x: 0, y: 150, width: 430, height: (430 * 484) / 693 }
+
+/**
+ * Points measured on the cut-out, as fractions of its box. Strands start at a
+ * point hidden behind the body, so they emerge from the back like real cables.
+ */
+const ROUTER_ANCHORS = {
+  base: { x: 0.5563, y: 0.9917 },
+  split: { x: 0.7, y: 0.6 },
+  leds: [
+    { x: 0.1694, y: 0.7481 },
+    { x: 0.1944, y: 0.7592 },
+    { x: 0.22, y: 0.7717 },
+    { x: 0.247, y: 0.7831 },
+    { x: 0.2724, y: 0.7959 },
+  ],
+}
+
+const onRouter = ({ x, y }: { x: number; y: number }) => ({
+  x: ROUTER.x + x * ROUTER.width,
+  y: ROUTER.y + y * ROUTER.height,
+})
+
+const SPLIT = onRouter(ROUTER_ANCHORS.split)
+const BASE = onRouter(ROUTER_ANCHORS.base)
+/** Visual center of the router, used for the glow and the signal rings. */
+const HALO = { x: 214, y: 316 }
+/** Wi-Fi symbol, between the two middle antenna tips. */
+const WIFI = { x: 236, y: 126 }
 
 interface Destination {
   label: string
@@ -28,9 +60,10 @@ const DESTINATIONS: Destination[] = [
 ]
 
 const strandPath = (y: number) =>
-  `M${SPLIT.x} ${SPLIT.y} C ${SPLIT.x + 78} ${SPLIT.y}, ${STRAND_END_X - 86} ${y}, ${STRAND_END_X} ${y}`
+  `M${SPLIT.x} ${SPLIT.y} C ${SPLIT.x + 104} ${SPLIT.y}, ${STRAND_END_X - 80} ${y}, ${STRAND_END_X} ${y}`
 
-const INCOMING_PATH = 'M-60 548 C 110 548, 250 536, 250 392'
+// Ends just inside the router's front corner, so the fiber plugs in from below.
+const INCOMING_PATH = `M-60 548 C 90 548, ${BASE.x} 540, ${BASE.x} ${BASE.y - 14}`
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 const pct = (value: number, total: number) => `${(value / total) * 100}%`
 
@@ -43,16 +76,6 @@ export function HeroVisual() {
             <stop offset="0" stopColor="#3D63FF" stopOpacity="0.55" />
             <stop offset="1" stopColor="#3D63FF" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="router-body" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2F5BFF" />
-            <stop offset="0.45" stopColor="#0131CD" />
-            <stop offset="1" stopColor="#061A57" />
-          </linearGradient>
-          <linearGradient id="router-sheen" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.28" />
-            <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0.04" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-          </linearGradient>
           <linearGradient id="strand" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.55" />
             <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.18" />
@@ -64,27 +87,39 @@ export function HeroVisual() {
           <filter id="soft-blur" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="6" />
           </filter>
-          <filter id="led-glow" x="-200%" y="-400%" width="500%" height="900%">
-            <feGaussianBlur stdDeviation="3" />
+          <filter id="floor-blur" x="-50%" y="-150%" width="200%" height="400%">
+            <feGaussianBlur stdDeviation="14" />
           </filter>
         </defs>
 
         {/* Ambient glow and signal rings */}
-        <circle cx="250" cy="262" r="250" fill="url(#hero-glow)" />
-        <circle cx="250" cy="262" r="150" stroke="#FFFFFF" strokeOpacity="0.07" />
-        <circle cx="250" cy="262" r="215" stroke="#FFFFFF" strokeOpacity="0.05" strokeDasharray="2 8" />
+        <circle cx={HALO.x} cy={HALO.y} r="270" fill="url(#hero-glow)" />
+        <circle cx={HALO.x} cy={HALO.y} r="165" stroke="#FFFFFF" strokeOpacity="0.07" />
+        <circle cx={HALO.x} cy={HALO.y} r="232" stroke="#FFFFFF" strokeOpacity="0.05" strokeDasharray="2 8" />
         {[0, 2, 4].map((delay) => (
           <circle
             key={delay}
-            cx="250"
-            cy="262"
-            r="170"
+            cx={HALO.x}
+            cy={HALO.y}
+            r="185"
             stroke="#B9FC01"
             strokeOpacity="0.35"
             className="motion-only animate-ring"
             style={{ transformBox: 'fill-box', transformOrigin: 'center', animationDelay: `${delay}s`, opacity: 0 }}
           />
         ))}
+
+        {/* Contact shadow under the router (the photo's own floor was removed with the background) */}
+        <ellipse
+          cx="200"
+          cy="410"
+          rx="190"
+          ry="32"
+          fill="#020822"
+          opacity="0.6"
+          filter="url(#floor-blur)"
+          transform="rotate(12 200 410)"
+        />
 
         {/* Incoming fiber: one strand of light */}
         <m.path
@@ -143,53 +178,13 @@ export function HeroVisual() {
           </g>
         ))}
 
-        {/* Router */}
-        <m.g
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 0.15 }}
-        >
-          <ellipse cx="250" cy="398" rx="78" ry="11" fill="#04103A" opacity="0.7" filter="url(#soft-blur)" />
-          <rect x="196" y="140" width="108" height="250" rx="46" fill="url(#router-body)" />
-          <rect x="196" y="140" width="108" height="250" rx="46" fill="url(#router-sheen)" />
-          <rect x="196.5" y="140.5" width="107" height="249" rx="45.5" stroke="#FFFFFF" strokeOpacity="0.22" />
-          {/* Vents */}
-          {[0, 1, 2].map((row) =>
-            [0, 1, 2, 3, 4].map((col) => (
-              <circle
-                key={`${row}-${col}`}
-                cx={226 + col * 12 + (row % 2) * 6}
-                cy={178 + row * 10}
-                r="1.6"
-                fill="#FFFFFF"
-                fillOpacity="0.28"
-              />
-            )),
-          )}
-          {/* Engraved mark */}
-          <path
-            d="M236 254 250 280 264 256"
-            stroke="#FFFFFF"
-            strokeOpacity="0.32"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Status LED */}
-          <rect x="236" y="350" width="28" height="4" rx="2" fill="#B9FC01" filter="url(#led-glow)" />
-          <rect x="236" y="350" width="28" height="4" rx="2" fill="#B9FC01" className="animate-led" />
-          {/* Splitter port */}
-          <circle cx={SPLIT.x} cy={SPLIT.y} r="5" fill="#061A57" stroke="#FFFFFF" strokeOpacity="0.5" />
-          <circle cx={SPLIT.x} cy={SPLIT.y} r="2" fill="#B9FC01" />
-        </m.g>
-
         {/* Wi-Fi arcs */}
         {[18, 32, 46].map((radius, index) => {
           const dx = radius * Math.SQRT1_2
           return (
             <path
               key={radius}
-              d={`M${250 - dx} ${118 - dx} A ${radius} ${radius} 0 0 1 ${250 + dx} ${118 - dx}`}
+              d={`M${WIFI.x - dx} ${WIFI.y - dx} A ${radius} ${radius} 0 0 1 ${WIFI.x + dx} ${WIFI.y - dx}`}
               stroke="#FFFFFF"
               strokeOpacity="0.7"
               strokeWidth="3"
@@ -199,8 +194,42 @@ export function HeroVisual() {
             />
           )
         })}
-        <circle cx="250" cy="118" r="3.5" fill="#FFFFFF" fillOpacity="0.8" />
+        <circle cx={WIFI.x} cy={WIFI.y} r="3.5" fill="#FFFFFF" fillOpacity="0.8" />
       </svg>
+
+      {/*
+        Router photo. It is often the largest element of the first fold, so it only
+        rises into place and never starts transparent: an opacity fade would push
+        Largest Contentful Paint to the end of the animation.
+      */}
+      <m.div
+        className="absolute"
+        style={{ left: pct(ROUTER.x, VIEW_W), top: pct(ROUTER.y, VIEW_H), width: pct(ROUTER.width, VIEW_W) }}
+        initial={{ y: 22 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 1.1, ease: EASE_OUT_EXPO, delay: 0.1 }}
+      >
+        <img
+          src={router693}
+          srcSet={`${router346} 346w, ${router693} 693w`}
+          sizes="(min-width: 64rem) 27rem, 67vw"
+          width={693}
+          height={484}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          draggable={false}
+          className="block h-auto w-full select-none [filter:drop-shadow(0_26px_30px_rgb(2_8_34/0.55))_drop-shadow(0_0_26px_rgb(61_99_255/0.4))]"
+        />
+        {/* Status LEDs lit in the brand color; the last one blinks like network activity */}
+        {ROUTER_ANCHORS.leds.map((led, index) => (
+          <span
+            key={led.x}
+            className={`absolute size-[1.1%] min-h-1 min-w-1 -translate-1/2 rounded-full bg-lime shadow-[0_0_6px_2px_rgb(185_252_1/0.65)] ${index === ROUTER_ANCHORS.leds.length - 1 ? 'animate-led' : ''}`}
+            style={{ left: `${led.x * 100}%`, top: `${led.y * 100}%` }}
+          />
+        ))}
+      </m.div>
 
       {/* Destinations (HTML for crisp icons and text) */}
       {DESTINATIONS.map((destination, index) => {
@@ -222,9 +251,9 @@ export function HeroVisual() {
         )
       })}
 
-      {/* Floating speed chip */}
+      {/* Floating speed chip: low enough that its float (-10px) never reaches the last node */}
       <m.div
-        className="absolute top-[84%] left-[43%]"
+        className="absolute top-[92%] left-[43%] sm:top-[88%] xl:top-[87%]"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.9 }}
