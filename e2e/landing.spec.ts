@@ -322,6 +322,25 @@ test.describe('Cobertura (simulação)', () => {
     await expect(section.getByText(/precisa ter 8 dígitos/)).toBeHidden()
   })
 
+  test('Enter num CEP válido leva ao campo Número sem acusar erro antecipado', async ({ page }) => {
+    await page.goto('/#cobertura')
+    const section = page.locator('#cobertura')
+    const cep = page.getByLabel('CEP', { exact: true })
+    const number = page.getByLabel('Número', { exact: true })
+    await expect(cep).toHaveAttribute('enterkeyhint', 'next')
+    await expect(number).toHaveAttribute('enterkeyhint', 'search')
+
+    await cep.fill('01310100')
+    await cep.press('Enter')
+    await expect(number).toBeFocused()
+    await expect(section.getByText(/Informe o número/)).toBeHidden()
+
+    // With both fields filled, Enter submits as usual.
+    await number.fill('120')
+    await number.press('Enter')
+    await expect(section.getByRole('heading', { name: /endereço atendido na simulação/i })).toBeVisible({ timeout: 5000 })
+  })
+
   test('mostra carregamento e resultado positivo simulado, e permite nova consulta', async ({ page }) => {
     await page.goto('/#cobertura')
     const section = page.locator('#cobertura')

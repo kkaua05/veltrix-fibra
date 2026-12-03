@@ -1,5 +1,5 @@
 import { Check, LoaderCircle, Search } from 'lucide-react'
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
 import { COVERAGE_FIRST_FIELD_ID } from '../../context/PlanSelectionProvider'
 import type { Plan } from '../../types'
 import {
@@ -45,6 +45,16 @@ export function CoverageForm({ loading, selectedPlan, focusOnMount = false, onSu
     if (errors.cep) setErrors((current) => ({ ...current, cep: validateCep(value) }))
   }
 
+  // Enter (or the keyboard's "next" key) on a valid CEP moves on to the number
+  // instead of submitting a half-filled form and flagging the field the user has
+  // not reached yet. With the number already filled, Enter submits as usual.
+  const onCepKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+    if (noNumber || number.trim() || validateCep(cep)) return
+    event.preventDefault()
+    numberRef.current?.focus()
+  }
+
   const onNumberChange = (event: ChangeEvent<HTMLInputElement>) => {
     const value = sanitizeAddressNumber(event.target.value)
     setNumber(value)
@@ -88,7 +98,9 @@ export function CoverageForm({ loading, selectedPlan, focusOnMount = false, onSu
           placeholder="00000-000"
           maxLength={9}
           value={cep}
+          enterKeyHint="next"
           onChange={onCepChange}
+          onKeyDown={onCepKeyDown}
           onBlur={() => cep && setErrors((current) => ({ ...current, cep: validateCep(cep) }))}
           error={errors.cep}
           required
@@ -102,6 +114,7 @@ export function CoverageForm({ loading, selectedPlan, focusOnMount = false, onSu
           inputMode="text"
           autoComplete="off"
           placeholder={noNumber ? 'Sem número' : 'Ex.: 120'}
+          enterKeyHint="search"
           value={number}
           onChange={onNumberChange}
           onBlur={() => number && setErrors((current) => ({ ...current, number: validateAddressNumber(number, noNumber) }))}
